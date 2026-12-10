@@ -1,0 +1,7 @@
+- Book [Physics-Based Deep Learning](https://physicsbaseddeeplearning.org/intro.html)
+- ![[1711.10561v1.pdf]]
+- [[Raissi]] notes
+- ![[2201.05624v4.pdf]]
+- [[Cuomo]] notes
+- 
+- 
