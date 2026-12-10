@@ -6,6 +6,8 @@ year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/how-reco-transforms-security-alerts-using-amazon-bedrock/
 archetype: generation & drafting
+architecture: single LLM call
+ai_tooling: false
 modalities:
 - text
 - tabular
@@ -13,39 +15,39 @@ deployment: production limited
 sme_score: 4
 buyer: security operations (SOC) manager
 techniques:
-- LLM summarization (Claude Sonnet via Bedrock)
-- dynamic few-shot example selection
-- golden examples
-- structured JSON-in prompt assembly
+- Claude Sonnet via Amazon Bedrock
+- few-shot prompting
+- dynamic example selection by alert type
 - prompt caching
-- context retrieval from relational DB
+- JSON alert context assembly
 transfer_targets:
-- IT managed service providers triaging monitoring alerts
-- Compliance and fraud teams explaining flagged transactions
-- Industrial maintenance teams interpreting equipment fault alerts
+- IT managed service providers explaining monitoring alerts to clients
+- Industrial equipment maintenance teams interpreting fault logs
+- Financial compliance teams explaining transaction-monitoring flags
 tags:
 - case
 - case/generation-and-drafting
 ---
 # Generating Actionable Security Alert Narratives
 
-**Problem shape:** Turn raw structured event records plus surrounding context into plain-language summaries, prioritized next steps and follow-up queries for a human reviewer, under a requirement for low response latency and consistent output format.
+**Problem shape:** Turn raw machine-generated event records into plain-language explanations, prioritized next steps and follow-up lookup queries under analyst-facing latency and consistency requirements.
 
 | | |
 |---|---|
-| Output / decision | Per-alert narrative summary, risk context, prioritized remediation recommendations and suggested investigation queries, displayed in the product UI for an analyst to act on. |
+| Output / decision | Readable alert narrative with risk context, prioritized remediation recommendations and suggested investigation queries displayed in the product UI. |
+| Built as | single LLM call |
 | Buyer | security operations (SOC) manager |
-| Binding constraint | Analysts must manually interpret technical alert fields and correlate context, which is slow; the generated output must be consistently structured, useful to both specialists and non-specialists, and fast enough for interactive use. |
+| Binding constraint | Consistent structured output from technical alert JSON and low per-request latency, with no described validation of recommendations before analysts act on them. |
 | Deployment | production limited |
 | Value metric | Company-reported: 54% improvement in investigation time, 63% improvement in incident response time, 75% lower inference latency from prompt caching (no baselines or measurement methods given). |
-| SME transferability | 4/5: Turning structured records into explained, prioritized guidance with few-shot prompts on a hosted LLM API needs no custom training and works for any product that emits alerts, though validating the advice and supplying domain examples takes effort. |
+| SME transferability | 4/5: The pattern of turning structured records into narrative explanations and next steps with a hosted LLM and few-shot examples is easy to replicate, but it needs integration with the host product's data and trust in the recommendations, and the source gives no validation approach. |
 
 **Could transfer to**
-- IT managed service providers triaging monitoring alerts
-- Compliance and fraud teams explaining flagged transactions
-- Industrial maintenance teams interpreting equipment fault alerts
+- IT managed service providers explaining monitoring alerts to clients
+- Industrial equipment maintenance teams interpreting fault logs
+- Financial compliance teams explaining transaction-monitoring flags
 
-**Techniques:** LLM summarization (Claude Sonnet via Bedrock), dynamic few-shot example selection, golden examples, structured JSON-in prompt assembly, prompt caching, context retrieval from relational DB
+**Techniques:** Claude Sonnet via Amazon Bedrock, few-shot prompting, dynamic example selection by alert type, prompt caching, JSON alert context assembly
 
 Source: [reco](https://aws.amazon.com/blogs/machine-learning/how-reco-transforms-security-alerts-using-amazon-bedrock/) · back to [[case-matrix]]
 

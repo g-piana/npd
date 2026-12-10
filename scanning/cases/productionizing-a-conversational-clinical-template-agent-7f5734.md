@@ -5,46 +5,50 @@ industry: Healthcare
 year: 2026
 source: zenml
 url: https://medium.com/doctolib/from-hackathon-to-production-in-3-weeks-inside-doctolibs-ai-factory-df6b7886acef
-archetype: agentic workflow automation
+archetype: generation & drafting
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
+- documents/PDF
 deployment: production limited
-sme_score: 4
-buyer: Clinic owner / practising physician (product owner of the ambient-scribing assistant)
+sme_score: 3
+buyer: Product lead for clinical documentation / practitioners (doctors) using the ambient scribe
 techniques:
-- multi-agent orchestration (interviewer/builder/converter)
-- Google Agent Development Kit
+- multi-agent orchestration (Google ADK)
+- interviewer/builder/converter specialist agents
 - structured tool calls for UI events
-- version-controlled prompt configuration
+- version-controlled prompts
 - LiteLLM provider-agnostic gateway
-- session persistence (Redis/S3) and LLM evals
+- eval cases and monitoring
 transfer_targets:
 - Legal practices configuring contract or letter drafting templates
-- Real estate agencies customizing listing and report formats
-- Customer support teams configuring reply and ticket-summary templates
+- Real estate agencies customizing listing and report templates
+- Customer support teams configuring reply-style templates
 tags:
 - case
-- case/agentic-workflow-automation
+- case/generation-and-drafting
 ---
 # Productionizing a Conversational Clinical Template Agent
 
-**Problem shape:** Turn a user's plain-language preferences or an existing free-form document into a validated instruction template that steers a downstream text-generating system, under a requirement that non-technical users need no prompt-writing skill and outputs be safe for a high-stakes setting.
+**Problem shape:** Turn a user's plain-language description or an existing free-form document into a structured instruction template that steers a downstream text generator, under a requirement for reliable, reviewable behaviour in a high-stakes setting.
 
 | | |
 |---|---|
-| Output / decision | A structured, AI-ready consultation note template (with bracketed instructions) pushed into the product editor, produced through a conversational interview, iterative refinement, or conversion of an existing template. |
-| Buyer | Clinic owner / practising physician (product owner of the ambient-scribing assistant) |
-| Binding constraint | Practitioners lack the time and technical skill to author good templates, and a high-stakes clinical setting demands reliability, auditability, and fast delivery on shared platform infrastructure. |
+| Output / decision | A structured, AI-ready consultation note template (with bracketed instructions) pushed into the product editor, produced through conversational interview, iterative refinement or conversion of an existing template. |
+| Built as | agent / multi-agent |
+| Buyer | Product lead for clinical documentation / practitioners (doctors) using the ambient scribe |
+| Binding constraint | High-stakes clinical setting: users lack prompting or templating skills, and the agents must be reliable and evaluated. Speed to production depended on reusing an existing LLMOps platform (model gateway, session storage, evals, monitoring). |
 | Deployment | production limited |
-| Value metric | 78% of practitioners who started using CTM saved a customized template; ~90% of saved templates needed only minor or no edits; ~half of testers used a template in a real consultation summary (company-reported, early beta) |
-| SME transferability | 4/5: A conversational agent that turns a user's preferences into a configuration or prompt template for an existing generative product is packageable for small businesses, though it presupposes an underlying generation product and an LLMOps foundation. |
+| Value metric | Company-reported: 78% of practitioners who started using CTM saved a customized template; ~90% of saved templates needed only minor or no edits; about half of testers used the template in a real consultation summary. |
+| SME transferability | 3/5: The shape of a conversational wizard that turns vague user preferences into a configured template or prompt for an existing generator is broadly reusable, but it needs an existing generation product and technical setup for evals and orchestration, so it is not a simple off-the-shelf purchase. |
 
 **Could transfer to**
 - Legal practices configuring contract or letter drafting templates
-- Real estate agencies customizing listing and report formats
-- Customer support teams configuring reply and ticket-summary templates
+- Real estate agencies customizing listing and report templates
+- Customer support teams configuring reply-style templates
 
-**Techniques:** multi-agent orchestration (interviewer/builder/converter), Google Agent Development Kit, structured tool calls for UI events, version-controlled prompt configuration, LiteLLM provider-agnostic gateway, session persistence (Redis/S3) and LLM evals
+**Techniques:** multi-agent orchestration (Google ADK), interviewer/builder/converter specialist agents, structured tool calls for UI events, version-controlled prompts, LiteLLM provider-agnostic gateway, eval cases and monitoring
 
 Source: [doctolib](https://medium.com/doctolib/from-hackathon-to-production-in-3-weeks-inside-doctolibs-ai-factory-df6b7886acef) · back to [[case-matrix]]
 

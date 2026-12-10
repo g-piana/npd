@@ -6,47 +6,50 @@ year: 2026
 source: zenml
 url: https://www.harvey.ai/blog/legal-agent-benchmark-initial-results
 archetype: generation & drafting
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - documents/PDF
 - text
-- code
+- tabular
 deployment: pilot
-sme_score: 3
-buyer: Head of legal innovation / law firm practice technology lead
+sme_score: 2
+buyer: legal AI / engineering lead evaluating agent models (and law firm innovation head)
 techniques:
-- expert-curated rubric evaluation
-- LLM-as-judge with multiple graders
-- agent harness with fixed six-action space
-- action trace analysis
+- expert-curated rubric evals
+- all-pass scoring
+- LLM grading across model families
+- agent action-trace analysis
+- fixed six-action agent harness
 - multi-model comparison
-- cost and latency benchmarking
 transfer_targets:
-- Accounting and audit firms
-- Insurance claims and underwriting teams
-- Compliance and regulatory affairs consultancies
+- Accounting and audit firms evaluating AI-drafted work papers
+- Insurance underwriting and claims teams validating AI-drafted reports
+- Consulting and compliance teams benchmarking AI research memos
 tags:
 - case
 - case/generation-and-drafting
 ---
 # Benchmarking Long-Horizon Legal AI Agents
 
-**Problem shape:** Turn a pile of case files and an instruction into a complete, rubric-compliant work product, and measure whether AI agents can do this under strict all-criteria-pass grading plus cost and time budgets.
+**Problem shape:** Turn a set of case documents and a task instruction into a complete, rubric-compliant work product under strict all-criteria-pass grading plus cost and latency budgets.
 
 | | |
 |---|---|
-| Output / decision | A benchmark score (all-pass rate against expert rubrics) plus action-trace, cost and latency comparisons across models, used to guide agent design and model choice for legal deliverables. |
-| Buyer | Head of legal innovation / law firm practice technology lead |
-| Binding constraint | Accuracy and completeness under a strict all-criteria-pass standard in a high-stakes domain, with long-horizon multi-step work, high per-task cost (~$50.90) and latency (~22 minutes), and expert-authored rubrics that are costly to build. |
+| Output / decision | Benchmark scores (all-pass rate, cost, latency, action traces) comparing frontier model agents on complex legal deliverables, to guide agent design and model selection. |
+| Built as | agent / multi-agent |
+| Buyer | legal AI / engineering lead evaluating agent models (and law firm innovation head) |
+| Binding constraint | Accuracy on high-stakes tasks: every expert rubric criterion must pass, while cost (~$50.90) and latency (~22 min per task) stay acceptable. |
 | Deployment | pilot |
-| Value metric | Top model reached a 7.1% all-pass rate; the best configuration cost about $50.90 and took roughly 22 minutes per task. |
-| SME transferability | 3/5: The benchmark-and-rubric evaluation pattern for long-horizon document-heavy agent work is reusable by smaller firms, but the benchmark itself is an evaluation program that needs expert-written rubrics and frontier-model budgets, and it is not a deployed product. |
+| Value metric | Best model reached a 7.1% all-pass rate on the holdout; top configuration cost about $50.90 and took roughly 22 minutes per task. |
+| SME transferability | 2/5: This is an evaluation benchmark for frontier agents, which suits AI teams with expert-authored rubrics rather than an SME product, although the rubric-based eval approach could be reused for other professional document work. |
 
 **Could transfer to**
-- Accounting and audit firms
-- Insurance claims and underwriting teams
-- Compliance and regulatory affairs consultancies
+- Accounting and audit firms evaluating AI-drafted work papers
+- Insurance underwriting and claims teams validating AI-drafted reports
+- Consulting and compliance teams benchmarking AI research memos
 
-**Techniques:** expert-curated rubric evaluation, LLM-as-judge with multiple graders, agent harness with fixed six-action space, action trace analysis, multi-model comparison, cost and latency benchmarking
+**Techniques:** expert-curated rubric evals, all-pass scoring, LLM grading across model families, agent action-trace analysis, fixed six-action agent harness, multi-model comparison
 
 Source: [harvey](https://www.harvey.ai/blog/legal-agent-benchmark-initial-results) · back to [[case-matrix]]
 

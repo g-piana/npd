@@ -6,47 +6,50 @@ year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=XAsb7MIAzm8
 archetype: generation & drafting
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
-- documents/PDF
 - text
-- images
+- documents/PDF
+- graph
 deployment: production at scale
-sme_score: 3
-buyer: head of AI / ML engineering (clinical AI evaluation lead)
+sme_score: 2
+buyer: Head of AI / clinical AI engineering lead at a healthcare administration AI vendor
 techniques:
-- reverse inference (label-first generation)
-- symbolic policy decision trees
+- reverse inference from sampled labels
+- symbolic decision-tree policy sampling
 - coarse-to-fine LLM generation
-- reasoning-trace sampling for diversity
+- reasoning-trace conditioning
 - blind clinician review
-- LLM-based evals
+- synthetic eval datasets
 transfer_targets:
-- insurance claims and underwriting (synthetic claim files for testing)
-- legal and compliance document review (synthetic contracts with known violations)
-- banking KYC/loan processing (synthetic applicant document packs)
+- Insurance claims AI vendors needing test documents without retaining customer data
+- Legal tech teams evaluating contract review agents without client documents
+- Banking/KYC compliance teams testing document-processing models on synthetic files
 tags:
 - case
 - case/generation-and-drafting
 ---
 # Synthetic Medical Record Generation for Healthcare AI Evaluation
 
-**Problem shape:** Turn a sampled decision outcome and rule-path (reasoning trace) into realistic, long, messy synthetic source documents under a rule that the real source data can never be retained.
+**Problem shape:** Turn sampled decision labels and symbolic rule paths into realistic, diverse long-form documents under a ban on retaining any real source data.
 
 | | |
 |---|---|
-| Output / decision | Synthetic patient journeys and full medical record bundles with known ground-truth labels, used as evaluation datasets for policy-guided decision agents |
-| Buyer | head of AI / ML engineering (clinical AI evaluation lead) |
-| Binding constraint | Contracts and regulation prohibit retaining or deriving data from real PHI, yet very high accuracy (above 95%) must be validated on realistic, diverse, long records including rare edge cases; naive LLM generation suffers mode collapse and cannot produce 300+ page records in one shot |
+| Output / decision | Synthetic medical records (patient journeys and scanned-style documents) with known ground-truth labels, used as evaluation datasets for policy-based decision agents. |
+| Built as | agent / multi-agent |
+| Buyer | Head of AI / clinical AI engineering lead at a healthcare administration AI vendor |
+| Binding constraint | Contracts and regulation prohibit retaining or deriving data from real PHI, yet evaluation needs diverse, realistic records covering rare edge cases; LLMs mode-collapse and cannot one-shot 300-page records. |
 | Deployment | production at scale |
-| Value metric | Clinicians distinguish synthetic from real records only 60% of the time in blind review; about 90% of evaluation datasets are now synthetic. |
-| SME transferability | 3/5: The label-first, rule-conditioned synthetic data pattern generalises to any business with sensitive documents and explicit rules, but it requires the rules to be modelled symbolically and needs clinician-grade validation, which limits turnkey packaging for small firms. |
+| Value metric | Clinicians distinguish synthetic from real records only 60% of the time in blind reviews; ~90% of evaluation datasets are now synthetic. |
+| SME transferability | 2/5: The method needs a symbolic policy representation, an existing agent workflow and an engineering team to build and validate the pipeline, so it fits an AI team better than a small business buying it from an ad. |
 
 **Could transfer to**
-- insurance claims and underwriting (synthetic claim files for testing)
-- legal and compliance document review (synthetic contracts with known violations)
-- banking KYC/loan processing (synthetic applicant document packs)
+- Insurance claims AI vendors needing test documents without retaining customer data
+- Legal tech teams evaluating contract review agents without client documents
+- Banking/KYC compliance teams testing document-processing models on synthetic files
 
-**Techniques:** reverse inference (label-first generation), symbolic policy decision trees, coarse-to-fine LLM generation, reasoning-trace sampling for diversity, blind clinician review, LLM-based evals
+**Techniques:** reverse inference from sampled labels, symbolic decision-tree policy sampling, coarse-to-fine LLM generation, reasoning-trace conditioning, blind clinician review, synthetic eval datasets
 
 Source: [anterior](https://www.youtube.com/watch?v=XAsb7MIAzm8) · back to [[case-matrix]]
 

@@ -6,49 +6,52 @@ year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/how-bark-com-and-aws-collaborated-to-build-a-scalable-video-generation-solution/
 archetype: generation & drafting
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
 - images
-- audio
 - video
+- audio
 deployment: pilot
-sme_score: 3
+sme_score: 4
 buyer: marketing manager / head of growth
 techniques:
 - LLM persona and storyboard generation
-- text-to-video and reference-to-video diffusion (Wan 14B)
+- Wan 2.x text-to-video and reference-to-video
+- SAM-based reference extraction
 - LLM-as-a-judge regeneration loop
-- SAM-based reference extraction for consistency
 - Step Functions orchestration
-- tensor parallelism/FSDP multi-GPU serving
 - voice cloning TTS
+- multi-GPU tensor parallel / FSDP serving
 transfer_targets:
-- local services and home-improvement businesses running social ads
-- direct-to-consumer retail brands
-- real estate agencies producing listing videos
+- local service businesses (home services, clinics, salons)
+- real estate agents
+- online course creators and DTC brands
 tags:
 - case
 - case/generation-and-drafting
 ---
 # Scaling Personalized Video Advertising with Generative AI
 
-**Problem shape:** Turn a small set of customer survey responses and brand assets into many short, segment-specific, brand-consistent promotional videos under tight turnaround time and human approval checkpoints.
+**Problem shape:** Turn a small set of customer survey answers and brand rules into many short, segment-specific video ads under a tight turnaround and brand-consistency constraint.
 
 | | |
 |---|---|
-| Output / decision | Segment-specific 15-30 second social video ads (storyboard, generated scenes, cloned-voice narration, text overlays/CTAs), with persona segments and creative briefs approved by marketers. |
+| Output / decision | Finished 15-30 second personalized social video ads, with audience personas, creative briefs, storyboards, narration and brand overlays, approved by a human reviewer. |
+| Built as | agent / multi-agent |
 | Buyer | marketing manager / head of growth |
-| Binding constraint | Manual ad production took weeks, blocking creative variants per segment; generating long, character- and object-consistent video with large diffusion models requires heavy multi-GPU inference and automated quality/brand checks. |
+| Binding constraint | Keeping characters, props and brand look consistent across separately generated scenes, while hosting large 14B video models with acceptable latency and keeping a human in the loop for approvals. |
 | Deployment | pilot |
-| Value metric | 15-30 second ads generated in about 12-15 minutes versus weeks for manual production; experimental content scores higher than existing campaign library on reported dimensions (no campaign performance or cost data reported). |
-| SME transferability | 3/5: Many SMEs need cheap segment-tailored video ads, but the 14B multi-GPU video stack and orchestration are heavy, so it would be packaged as a hosted service using managed video-generation APIs rather than self-built. |
+| Value metric | 15-30 s ads generated in about 12-15 minutes versus weeks manually; experimental content scores higher than the existing campaign library (no conversion or ROI data reported). |
+| SME transferability | 4/5: Any small business wanting many cheap ad variants would value it, and inputs like a brief, brand assets and customer data are already on hand, but heavy GPU video generation and the need for brand and quality review make it a managed-service product rather than a self-serve one, and no campaign results are reported. |
 
 **Could transfer to**
-- local services and home-improvement businesses running social ads
-- direct-to-consumer retail brands
-- real estate agencies producing listing videos
+- local service businesses (home services, clinics, salons)
+- real estate agents
+- online course creators and DTC brands
 
-**Techniques:** LLM persona and storyboard generation, text-to-video and reference-to-video diffusion (Wan 14B), LLM-as-a-judge regeneration loop, SAM-based reference extraction for consistency, Step Functions orchestration, tensor parallelism/FSDP multi-GPU serving, voice cloning TTS
+**Techniques:** LLM persona and storyboard generation, Wan 2.x text-to-video and reference-to-video, SAM-based reference extraction, LLM-as-a-judge regeneration loop, Step Functions orchestration, voice cloning TTS, multi-GPU tensor parallel / FSDP serving
 
 Source: [bark](https://aws.amazon.com/blogs/machine-learning/how-bark-com-and-aws-collaborated-to-build-a-scalable-video-generation-solution/) · back to [[case-matrix]]
 

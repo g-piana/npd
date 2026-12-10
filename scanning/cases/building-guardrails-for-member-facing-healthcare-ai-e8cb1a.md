@@ -6,45 +6,48 @@ year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=YXEqC05WEI0
 archetype: conversation & support
+architecture: rules + ML hybrid
+ai_tooling: false
 modalities:
 - text
-deployment: production limited
-sme_score: 3
-buyer: head of AI/ML or chief medical/safety officer at a digital health provider
+deployment: production at scale
+sme_score: 2
+buyer: Head of AI/ML or chief medical/clinical safety officer at a digital health provider
 techniques:
-- PHI stripping at ingestion/pipeline boundary
-- deterministic rule layer above the LLM
-- automated LLM judges
-- member feedback loops
-- manual trace sampling
-- human-in-the-loop clinician escalation
+- deterministic code layer above the model
+- PHI stripping at pipeline ingestion
+- production/non-production environment separation
+- role- and region-based access control
+- LLM-as-judge automated evals
+- member feedback and manual trace sampling
 transfer_targets:
-- Financial services or insurance customer support (compliance-sensitive escalation)
-- Legal or HR advice chatbots (rule-based refusal and escalation)
-- Mental health, wellness and telehealth clinics
+- Financial services customer support (regulated advice escalation)
+- Mental health and telehealth providers (crisis escalation)
+- Legal and insurance intake chatbots
 tags:
 - case
 - case/conversation-and-support
 ---
 # Building Guardrails for Member-Facing Healthcare AI
 
-**Problem shape:** Turn live member conversations with a generative model into safe responses and irreversible escalation decisions, under strict privacy rules and a zero-tolerance tolerance for certain failures.
+**Problem shape:** Turn member conversations with a generative assistant into safe responses and mandatory escalations under strict privacy rules and zero tolerance for missed emergencies.
 
 | | |
 |---|---|
-| Output / decision | Member-facing AI chat responses, with deterministic escalation decisions (emergency routing, 911 referral, clinician handoff) made by a code layer before the model runs, plus PHI-stripped logs and ongoing safety evaluation |
-| Buyer | head of AI/ML or chief medical/safety officer at a digital health provider |
-| Binding constraint | Compliance and safety: PHI must never reach logs or dev environments, and must-not-fail decisions like emergency escalation cannot be left to probabilistic model behavior |
-| Deployment | production limited |
+| Output / decision | Safe conversational replies to members, plus deterministic decisions on emergency escalation, 911 routing and clinician handoff, made before the model runs. |
+| Built as | rules + ML hybrid |
+| Buyer | Head of AI/ML or chief medical/clinical safety officer at a digital health provider |
+| Binding constraint | Safety and compliance: high-stakes decisions cannot be left to probabilistic models, and PHI (HIPAA, FDA GMLP, state laws) must never reach logs or dev environments. |
+| Deployment | production at scale |
 | Value metric | not stated |
-| SME transferability | 3/5: The pattern of rules-first gating, upstream data scrubbing and continuous evals applies to any SME deploying customer-facing chatbots in regulated settings, but the healthcare-specific clinical rules and compliance burden need domain expertise, and the source is a practitioner talk without a stated deployment scale. |
+| SME transferability | 2/5: The pattern of rule-based gates above an LLM with PHI stripped at ingestion is reusable, but it needs in-house engineering and regulated-healthcare compliance work, so it is not an off-the-shelf SME product; the source is also a conference talk with no stated results. |
 
 **Could transfer to**
-- Financial services or insurance customer support (compliance-sensitive escalation)
-- Legal or HR advice chatbots (rule-based refusal and escalation)
-- Mental health, wellness and telehealth clinics
+- Financial services customer support (regulated advice escalation)
+- Mental health and telehealth providers (crisis escalation)
+- Legal and insurance intake chatbots
 
-**Techniques:** PHI stripping at ingestion/pipeline boundary, deterministic rule layer above the LLM, automated LLM judges, member feedback loops, manual trace sampling, human-in-the-loop clinician escalation
+**Techniques:** deterministic code layer above the model, PHI stripping at pipeline ingestion, production/non-production environment separation, role- and region-based access control, LLM-as-judge automated evals, member feedback and manual trace sampling
 
 Source: [henge_health](https://www.youtube.com/watch?v=YXEqC05WEI0) · back to [[case-matrix]]
 

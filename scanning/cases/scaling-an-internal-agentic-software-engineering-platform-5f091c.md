@@ -5,49 +5,52 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://x.com/_dylanga/status/2067999346780524753
-archetype: agentic workflow automation
+archetype: generation & drafting
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - text
 - code
 - web/app interactions
 - documents/PDF
 deployment: production at scale
-sme_score: 2
+sme_score: 1
 buyer: VP of Engineering / head of developer productivity
 techniques:
-- repository-specific prebuilt sandboxes
+- repository-specific sandbox images
 - WebSocket control plane via Durable Objects
-- end-to-end tracing and session data lake
-- MCP tool selection per repository
+- session tracing and telemetry data lake
 - workload-aware model and service-tier routing
+- lean context and tool defaults
 - multi-model PR review agents
 transfer_targets:
-- Software agencies maintaining many client codebases
-- IT/ops teams automating internal scripts and reporting apps
-- Data/analytics teams turning chat requests into SQL and dashboard changes
+- Large bank internal engineering platforms
+- Enterprise IT and data teams
+- Software consultancies with many client repositories
 tags:
 - case
-- case/agentic-workflow-automation
+- case/generation-and-drafting
 ---
 # Scaling an Internal Agentic Software Engineering Platform
 
-**Problem shape:** Turn chat messages, bug reports and automation triggers into reviewed, merge-ready code changes under tight startup-latency and model-spend limits across many different codebases.
+**Problem shape:** Turn chat messages, bug reports and automation triggers into reviewed code changes and small internal apps under tight startup-latency and model-spend limits.
 
 | | |
 |---|---|
-| Output / decision | Pull requests and small internal apps produced by coding-agent sessions run in repository-tuned sandboxes, with automated review agents validating the PRs. |
+| Output / decision | Merged pull requests, code investigations and small internal web/Slack apps produced by sandboxed coding-agent sessions, plus automated PR review. |
+| Built as | agent / multi-agent |
 | Buyer | VP of Engineering / head of developer productivity |
-| Binding constraint | Keeping sessions fast to start, reliable and affordable as usage scaled, with a separate need for agents to work well in repositories with very different setups and tooling. |
+| Binding constraint | Sandbox startup latency, reliability across many different repositories, and rapidly growing LLM spend. |
 | Deployment | production at scale |
-| Value metric | Company-reported: 76.5% of merged PRs over six months created with Inspect; 750+ daily users and 10,000+ sessions per day; time-to-interactive cut from about 6.5s to 2s; daily LLM spend down roughly 35% in May 2026. |
-| SME transferability | 2/5: The pattern of repo-tuned sandboxes, telemetry and cost routing depends on a large engineering org, heavy session volume and custom infrastructure, though a lighter packaged Slack-to-PR agent could suit small dev teams. |
+| Value metric | 76.5% of merged PRs over six months created with Inspect; time-to-interactive cut from ~6.5s to 2s; daily LLM spend down ~35% (company-reported) |
+| SME transferability | 1/5: It needs a large engineering organisation, many repositories, custom sandbox infrastructure and heavy session telemetry, so it only makes sense inside a big tech company. |
 
 **Could transfer to**
-- Software agencies maintaining many client codebases
-- IT/ops teams automating internal scripts and reporting apps
-- Data/analytics teams turning chat requests into SQL and dashboard changes
+- Large bank internal engineering platforms
+- Enterprise IT and data teams
+- Software consultancies with many client repositories
 
-**Techniques:** repository-specific prebuilt sandboxes, WebSocket control plane via Durable Objects, end-to-end tracing and session data lake, MCP tool selection per repository, workload-aware model and service-tier routing, multi-model PR review agents
+**Techniques:** repository-specific sandbox images, WebSocket control plane via Durable Objects, session tracing and telemetry data lake, workload-aware model and service-tier routing, lean context and tool defaults, multi-model PR review agents
 
 Source: [ramp](https://x.com/_dylanga/status/2067999346780524753) · back to [[case-matrix]]
 

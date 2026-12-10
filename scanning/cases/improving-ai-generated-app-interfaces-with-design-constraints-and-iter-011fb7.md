@@ -6,48 +6,51 @@ year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=7GMKdpLsxwU
 archetype: generation & drafting
+architecture: single LLM call
+ai_tooling: true
 modalities:
 - text
 - images
 - code
 - audio
-deployment: production limited
-sme_score: 4
-buyer: software developer / indie product builder
+deployment: unclear
+sme_score: 3
+buyer: developer or product builder using coding agents
 techniques:
-- reusable agent skill with design rules
-- negative-pattern constraints (anti-slop gates)
-- visual reference/screenshot context engineering
-- detailed prompting with voice-note capture
-- incremental step-wise feature prompts
-- cheaper faster open model for iteration
+- reusable design skill with rules
+- anti-pattern gates
+- visual reference prompting
+- context engineering
+- stepwise iterative prompting
+- cheaper open model for refinement
 transfer_targets:
 - marketing agencies producing landing pages
-- e-commerce shop owners building storefront pages
-- internal tools teams building dashboards and forms
+- small e-commerce shops building storefront pages
+- freelance web designers
 tags:
 - case
 - case/generation-and-drafting
 ---
 # Improving AI-Generated App Interfaces with Design Constraints and Iteration
 
-**Problem shape:** Turn a vague request for a polished interface into a non-generic, well-designed app screen under the constraint that one-shot AI generation produces recognizable default-looking output.
+**Problem shape:** Turn a vague request for a good-looking app interface into a polished, non-generic result under the limits of one-shot model output, cost and wait time.
 
 | | |
 |---|---|
-| Output / decision | Generated and iteratively refined web app and landing page interfaces (code plus visual design) that avoid common generic AI patterns, guided by a reusable rule-and-theme skill. |
-| Buyer | software developer / indie product builder |
-| Binding constraint | Output quality and taste: models default to generic visual patterns, and iterating with the strongest models is slow and costly; no formal evaluation exists. |
-| Deployment | production limited |
+| Output / decision | Generated web app and landing-page interfaces (code) that avoid generic AI-looking design patterns, refined over several iterations. |
+| Built as | single LLM call |
+| Buyer | developer or product builder using coding agents |
+| Binding constraint | One-shot model output looks generic and unfinished. Quality has to come from explicit design rules, visual references and iteration, while keeping cost and latency low. |
+| Deployment | unclear |
 | Value metric | not stated |
-| SME transferability | 4/5: Codified style rules, reference images and cheap iteration models can be packaged for small businesses and solo builders building sites and apps, though the evidence is qualitative and self-reported (over 10,000 people tried Hallmark, no controlled evaluation). |
+| SME transferability | 3/5: Any small business could use the idea of rule-based design constraints plus reference screenshots to get better AI-built sites, but the source is a developer practice talk with only qualitative demos and self-reported usage, and it targets people already working with coding agents. |
 
 **Could transfer to**
 - marketing agencies producing landing pages
-- e-commerce shop owners building storefront pages
-- internal tools teams building dashboards and forms
+- small e-commerce shops building storefront pages
+- freelance web designers
 
-**Techniques:** reusable agent skill with design rules, negative-pattern constraints (anti-slop gates), visual reference/screenshot context engineering, detailed prompting with voice-note capture, incremental step-wise feature prompts, cheaper faster open model for iteration
+**Techniques:** reusable design skill with rules, anti-pattern gates, visual reference prompting, context engineering, stepwise iterative prompting, cheaper open model for refinement
 
 Source: [together_ai](https://www.youtube.com/watch?v=7GMKdpLsxwU) · back to [[case-matrix]]
 

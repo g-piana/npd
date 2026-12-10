@@ -5,48 +5,50 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://www.elastic.co/blog/building-ai-agents-elasticsearch-platform
-archetype: agentic workflow automation
+archetype: conversation & support
+architecture: RAG pipeline
+ai_tooling: true
 modalities:
 - text
 - documents/PDF
-- web/app interactions
 deployment: production at scale
-sme_score: 4
-buyer: head of customer support operations
+sme_score: 3
+buyer: Head of customer support / support operations leader
 techniques:
-- hybrid BM25 + ELSER retrieval
-- RAG
-- central AI gateway for LLM traffic
-- LLM-based PII redaction and log analysis
-- sentiment-based quality scoring
-- relevance confidence thresholds with abstention
+- Hybrid BM25 + ELSER retrieval
+- Centralized AI gateway
+- LLM-based PII redaction
+- LLM/sentiment-based quality scoring
+- Relevance confidence threshold with abstention
+- Zero-result queries as knowledge-gap signal
 transfer_targets:
-- SaaS and e-commerce customer support teams
-- IT help desks at mid-size companies
-- Legal and HR internal policy Q&A
+- SaaS or e-commerce customer support teams
+- IT helpdesks at mid-sized companies
+- Insurance or bank contact centers
 tags:
 - case
-- case/agentic-workflow-automation
+- case/conversation-and-support
 ---
 # Operating Production AI Agents with Retrieval and Interaction Observability
 
-**Problem shape:** Turn logs of AI assistant conversations and document-retrieval outcomes into quality signals and a decision on when to answer or abstain, under privacy limits on user data.
+**Problem shape:** Turn logged user-assistant conversations and retrieval results into quality signals and abstention rules under privacy redaction and weak-evidence constraints.
 
 | | |
 |---|---|
-| Output / decision | Support, case-summary, knowledge-drafting and sales assistant answers grounded in retrieved documents, plus a confidence threshold that triggers abstention and flags zero-result queries as knowledge-base gaps for content improvement. |
-| Buyer | head of customer support operations |
-| Binding constraint | Weak or tangential retrieved context degrades answer quality, and quality has to be measured at scale from interaction logs while redacting PII, without labelled ground truth. |
+| Output / decision | Grounded answers, case summaries and draft knowledge articles from support agents, plus interaction-quality metrics and knowledge-gap signals that guide retrieval thresholds and knowledge-base fixes. |
+| Built as | RAG pipeline |
+| Buyer | Head of customer support / support operations leader |
+| Binding constraint | Retrieval relevance and observability: tangential context lowered answer quality, and PII had to be redacted before conversation logs could be analysed, with no independent ground truth for quality. |
 | Deployment | production at scale |
-| Value metric | Average quality score of 9.81/10 with directly relevant retrieval vs 8.15 with tangential context and 9.18 with no documents retrieved; 209,220 conversation threads in 2025 (self-reported, correlational). |
-| SME transferability | 4/5: The pattern of retrieval with a relevance floor, abstention, and logging zero-result queries as content gaps is portable to any business with a help-desk knowledge base, though the full gateway and observability stack needs some engineering and the scores are self-generated. |
+| Value metric | Avg quality score 9.81/10 with directly relevant retrieval vs 8.15 with tangential context vs 9.18 with no retrieval; 209,220 conversation threads in 2025 (self-reported, correlational) |
+| SME transferability | 3/5: Support assistants grounded in a knowledge base with relevance thresholds and gap detection are sellable to SMEs, but the gateway, observability and multi-agent setup need a technical buyer and noticeable setup. |
 
 **Could transfer to**
-- SaaS and e-commerce customer support teams
-- IT help desks at mid-size companies
-- Legal and HR internal policy Q&A
+- SaaS or e-commerce customer support teams
+- IT helpdesks at mid-sized companies
+- Insurance or bank contact centers
 
-**Techniques:** hybrid BM25 + ELSER retrieval, RAG, central AI gateway for LLM traffic, LLM-based PII redaction and log analysis, sentiment-based quality scoring, relevance confidence thresholds with abstention
+**Techniques:** Hybrid BM25 + ELSER retrieval, Centralized AI gateway, LLM-based PII redaction, LLM/sentiment-based quality scoring, Relevance confidence threshold with abstention, Zero-result queries as knowledge-gap signal
 
 Source: [elastic](https://www.elastic.co/blog/building-ai-agents-elasticsearch-platform) · back to [[case-matrix]]
 

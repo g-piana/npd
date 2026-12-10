@@ -5,48 +5,51 @@ industry: Healthcare
 year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=QouXw0aWlrw
-archetype: agentic workflow automation
+archetype: other
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - text
 - code
 - web/app interactions
 deployment: production limited
-sme_score: 3
-buyer: VP/Director of Engineering
+sme_score: 2
+buyer: VP of engineering / head of AI enablement
 techniques:
 - spec-driven development
-- MCP server integrations
-- custom agent skills (Clarify)
+- MCP servers for source control and ticketing
+- custom agent skill (Clarify)
 - evaluation harnesses
-- multi-agent orchestration
+- LLM observability
 - human-in-the-loop review
 transfer_targets:
-- banking and insurance software teams
-- government IT departments
-- small software agencies and consultancies
+- Software agencies
+- Fintech and insurance engineering teams
+- Internal IT departments of mid-size firms
 tags:
 - case
-- case/agentic-workflow-automation
+- case/other
 ---
 # Building Durable AI Systems at Enterprise Scale Through Three Layers of Discipline
 
-**Problem shape:** Turn stakeholder intent and existing engineering context into validated, shipped software using AI agents under high-stakes regulatory risk and a need for measurable cost-per-outcome.
+**Problem shape:** Turn a spec-driven, AI-assisted software delivery process into reliably faster, validated production releases under regulatory risk and cost-per-outcome limits.
 
 | | |
 |---|---|
-| Output / decision | Spec-driven, AI-generated and human-validated production code and features, supported by evaluation harnesses and observability that decide whether AI output is ready to ship. |
-| Buyer | VP/Director of Engineering |
-| Binding constraint | Moving from demos to durable production in a regulated setting where failures carry asymmetric risk: validating AI output (including AI-written tests), keeping agent task scope manageable, avoiding tool sprawl, and proving business value. |
+| Output / decision | Specs, AI-generated code and tests, and validated production releases, supported by evaluation harnesses and observability metrics. |
+| Built as | agent / multi-agent |
+| Buyer | VP of engineering / head of AI enablement |
+| Binding constraint | Regulated healthcare environment with asymmetric failure risk; the real bottleneck is discipline, validation and cross-team practice rather than model capability; tool sprawl prevents gains compounding. |
 | Deployment | production limited |
-| Value metric | A feature that normally takes four weeks shipped in a day and a half; a legacy rewrite finished in one month instead of six to nine; multiple teams running above their traditional velocity averages. |
-| SME transferability | 3/5: Spec-first agent workflows, MCP connectors, and eval discipline can be packaged for smaller software teams, but the framework is mostly organizational practice rather than a product, and the excerpt is truncated before the validation and observability layers. |
+| Value metric | A four-week feature shipped in 1.5 days; a legacy rewrite done in 1 month instead of 6-9 months; teams running above traditional velocity averages. |
+| SME transferability | 2/5: This is an internal engineering-process framework for a large organisation with an AI enablement team, not a product an SME owner could buy from an ad, though the spec-first and evals ideas apply to small dev teams. |
 
 **Could transfer to**
-- banking and insurance software teams
-- government IT departments
-- small software agencies and consultancies
+- Software agencies
+- Fintech and insurance engineering teams
+- Internal IT departments of mid-size firms
 
-**Techniques:** spec-driven development, MCP server integrations, custom agent skills (Clarify), evaluation harnesses, multi-agent orchestration, human-in-the-loop review
+**Techniques:** spec-driven development, MCP servers for source control and ticketing, custom agent skill (Clarify), evaluation harnesses, LLM observability, human-in-the-loop review
 
 Source: [cvs_health](https://www.youtube.com/watch?v=QouXw0aWlrw) · back to [[case-matrix]]
 

@@ -6,46 +6,48 @@ year: 2026
 source: zenml
 url: https://www.infoq.com/presentations/bookingcom-ml-data-platform-evolution/
 archetype: conversation & support
+architecture: RAG pipeline
+ai_tooling: true
 modalities:
 - text
-- tabular
 deployment: production limited
-sme_score: 3
-buyer: head of platform engineering / product director for travel marketplace
+sme_score: 2
+buyer: Head of platform engineering / product engineering lead
 techniques:
-- LLM orchestration layer
-- grounded Q&A over reviews and prior questions
+- LLM orchestration
 - guardrails
 - PII detection and masking
-- built-in evaluation tooling
-- natural-language-to-filter translation
+- LLM evaluation
+- grounded Q&A over reviews
+- natural-language to filter translation
 transfer_targets:
-- Local services and hospitality marketplaces (review summarisation and Q&A)
-- Online retailers with large catalogs (natural-language search filters)
-- Multi-product SaaS companies (shared LLM guardrails and PII masking layer)
+- Restaurant and hotel booking platforms
+- Online marketplaces with user reviews
+- Real estate listing portals
 tags:
 - case
 - case/conversation-and-support
 ---
 # Building a Governed GenAI Platform for Travel Experiences
 
-**Problem shape:** Turn many product teams' ad hoc language-model features into safe, consistent customer-facing experiences under shared privacy, quality and reuse constraints.
+**Problem shape:** Turn customer free-text questions and a shared pool of reviews and prior Q&A into grounded answers, filters and summaries under privacy, quality and reuse requirements across many product teams.
 
 | | |
 |---|---|
-| Output / decision | Customer-facing generative experiences (trip-planning chat, natural-language search filters, review summaries, property Q&A grounded in reviews and past questions, basic booking support), built on a shared platform with orchestration, evaluation, guardrails, and PII detection and masking. |
-| Buyer | head of platform engineering / product director for travel marketplace |
-| Binding constraint | Compliance and quality control: each product team would otherwise rebuild LLM infrastructure, guardrails and PII handling independently, risking inconsistent privacy and answer quality. |
+| Output / decision | Conversational trip recommendations, search filters from free text, review summaries, property Q&A answers and basic booking support responses, delivered through a shared governed GenAI platform. |
+| Built as | RAG pipeline |
+| Buyer | Head of platform engineering / product engineering lead |
+| Binding constraint | Consistent governance (guardrails, PII masking, evaluation) across many product teams without each rebuilding LLM infrastructure; grounding answers in reviews and prior questions. |
 | Deployment | production limited |
 | Value metric | not stated |
-| SME transferability | 3/5: Grounded Q&A, review summaries and NL filters are packageable for SMBs with reviews or catalogs, but the shared governance platform itself mainly suits larger organisations with many product teams, and the source gives no outcome metrics or implementation detail. |
+| SME transferability | 2/5: The shared internal platform for governed GenAI makes sense only for large organisations with many product teams, and the write-up gives no GenAI metrics, though individual use cases like review summaries or property Q&A are transferable. |
 
 **Could transfer to**
-- Local services and hospitality marketplaces (review summarisation and Q&A)
-- Online retailers with large catalogs (natural-language search filters)
-- Multi-product SaaS companies (shared LLM guardrails and PII masking layer)
+- Restaurant and hotel booking platforms
+- Online marketplaces with user reviews
+- Real estate listing portals
 
-**Techniques:** LLM orchestration layer, grounded Q&A over reviews and prior questions, guardrails, PII detection and masking, built-in evaluation tooling, natural-language-to-filter translation
+**Techniques:** LLM orchestration, guardrails, PII detection and masking, LLM evaluation, grounded Q&A over reviews, natural-language to filter translation
 
 Source: [booking](https://www.infoq.com/presentations/bookingcom-ml-data-platform-evolution/) · back to [[case-matrix]]
 

@@ -5,48 +5,51 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=rbjWzZK2LU0
-archetype: agentic workflow automation
+archetype: other
+architecture: rules + ML hybrid
+ai_tooling: true
 modalities:
 - web/app interactions
 - code
-- time-series/sensor
+- text
 deployment: production limited
-sme_score: 3
-buyer: head of platform/infrastructure engineering (or CISO)
+sme_score: 2
+buyer: Platform / infrastructure engineering lead
 techniques:
 - action-specific permissions
-- per-identity rate limits/budgets
-- admission webhook caps
-- identity-stamping proxy
+- per-identity rate limits / budgets
+- admission webhook
 - aggregate trip-wire monitoring
 - human approval for irreversible actions
+- identity-stamping proxy
 transfer_targets:
-- SaaS/IT operations teams running agents against cloud admin consoles
-- finance operations automating payments or ledger changes
-- e-commerce teams letting agents edit catalogs, prices, or ad budgets
+- Managed IT service providers running automation against client systems
+- Finance teams letting agents issue payments or refunds
+- Marketing ops teams letting agents change ad spend or send bulk email
 tags:
 - case
-- case/agentic-workflow-automation
+- case/other
 ---
 # Budgeted Permissions and Guardrails for Production Agents
 
-**Problem shape:** Turn an autonomous actor's broad credentials into a bounded, auditable set of actions under the constraint that mistakes in high-impact, hard-to-undo operations must be capped without requiring human approval for every routine step.
+**Problem shape:** Turn autonomous software agents holding powerful credentials into bounded actors whose mistakes cannot cause large irreversible damage, under the constraint that routine work must still proceed without per-action human approval.
 
 | | |
 |---|---|
-| Output / decision | Allow, rate-limit, alert on, or escalate for human approval each write request an agent makes to production systems (CI, Kubernetes workloads, feature flags), with identity-stamped audit trails. |
-| Buyer | head of platform/infrastructure engineering (or CISO) |
-| Binding constraint | Agents can act fast and be confidently wrong; valid credentials and correct intent do not bound blast radius, and controls must sit outside the model's own reasoning while preserving useful autonomy. |
+| Output / decision | Allow, rate-limit, alert on, or escalate for human approval each write action an agent attempts, with identity-stamped audit records. |
+| Built as | rules + ML hybrid |
+| Buyer | Platform / infrastructure engineering lead |
+| Binding constraint | Balancing agent autonomy against blast radius: agents can be confidently wrong, act fast, and cannot be trusted to enforce their own identity or limits, while irreversible actions need human gating. |
 | Deployment | production limited |
 | Value metric | not stated |
-| SME transferability | 3/5: The pattern (proxy-enforced identity, rate-limit budgets, approval gates for irreversible actions) is generic and useful to any team deploying agents with write access, but it requires existing infrastructure such as Kubernetes admission control and engineering capacity, so it is best packaged as a gateway product for technical teams. |
+| SME transferability | 2/5: The pattern of budgeted permissions, rate limits and identity-stamping proxies is valuable but targets engineering teams running agents against Kubernetes/CI infrastructure, so it needs technical buyers and integration, and the account offers no quantified or controlled evaluation. |
 
 **Could transfer to**
-- SaaS/IT operations teams running agents against cloud admin consoles
-- finance operations automating payments or ledger changes
-- e-commerce teams letting agents edit catalogs, prices, or ad budgets
+- Managed IT service providers running automation against client systems
+- Finance teams letting agents issue payments or refunds
+- Marketing ops teams letting agents change ad spend or send bulk email
 
-**Techniques:** action-specific permissions, per-identity rate limits/budgets, admission webhook caps, identity-stamping proxy, aggregate trip-wire monitoring, human approval for irreversible actions
+**Techniques:** action-specific permissions, per-identity rate limits / budgets, admission webhook, aggregate trip-wire monitoring, human approval for irreversible actions, identity-stamping proxy
 
 Source: [anthropic](https://www.youtube.com/watch?v=rbjWzZK2LU0) · back to [[case-matrix]]
 

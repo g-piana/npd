@@ -6,47 +6,48 @@ year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=SmC6-LS7EtY
 archetype: conversation & support
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
-- documents/PDF
-- tabular
 deployment: production limited
-sme_score: 4
-buyer: head of customer operations / chief risk officer
+sme_score: 3
+buyer: head of customer service / digital banking product owner
 techniques:
 - RAG
-- LLM fallback intent classifier
-- agent-based tool use
-- continuous eval/testing pipelines
-- guardrails
-- human-in-the-loop escalation
+- LLM as fallback intent classifier
+- agent tool use with account actions
+- continuous testing/eval pipelines
+- guardrails and scope constraints
+- human escalation
 transfer_targets:
 - insurance claims and policy support
-- healthcare clinic patient inquiries
-- e-commerce customer service
+- telecom or utilities customer service
+- e-commerce customer care
 tags:
 - case
 - case/conversation-and-support
 ---
 # Risk Management and Production Deployment Practices for Generative AI Agents in Banking and Retail
 
-**Problem shape:** Turn free-form customer questions and account requests into safe, bounded conversational answers or account actions under strict regulatory and financial-risk limits, escalating to humans when unsure.
+**Problem shape:** Turn customer questions and account requests into safe, scoped automated resolutions or human escalations under regulatory, fraud and vulnerable-customer risk constraints.
 
 | | |
 |---|---|
-| Output / decision | Conversational responses, account actions, intent classifications and summaries for support agents, with escalation to human staff when the agent cannot safely resolve a case |
-| Buyer | head of customer operations / chief risk officer |
-| Binding constraint | Non-deterministic LLM behaviour in regulated, high-stakes settings (financial advice rules, vulnerable customers, fraud), which demands constraining the model's scope, continuous testing and formal risk assessment |
+| Output / decision | Conversational answers and account actions (balances, due dates, closures, fraud-flag handling, debt support, shopping help), with escalation to humans for the remainder, plus summaries for support agents. |
+| Built as | agent / multi-agent |
+| Buyer | head of customer service / digital banking product owner |
+| Binding constraint | Non-deterministic LLM behavior in regulated, high-stakes settings (financial advice rules, vulnerable customers, fraud) requires constraining scope, continuous testing and risk assessment. |
 | Deployment | production limited |
-| Value metric | Yaya Finance agents autonomously resolve up to about 55% of cases, with the rest escalated to humans |
-| SME transferability | 4/5: A scoped support agent with RAG, guardrails, eval suites and human escalation is packageable for SMEs in any industry, though the regulated-domain risk assessment and action-taking integrations add effort; the source is a panel discussion with few implementation specifics. |
+| Value metric | Yaya Finance agents cap at about 55% autonomous resolution, with 7 agents in production |
+| SME transferability | 3/5: Scoped support agents with escalation fit many SMEs, but the account-action integrations, risk frameworks and testing discipline described need technical setup; the source is a panel discussion with few implementation details. |
 
 **Could transfer to**
 - insurance claims and policy support
-- healthcare clinic patient inquiries
-- e-commerce customer service
+- telecom or utilities customer service
+- e-commerce customer care
 
-**Techniques:** RAG, LLM fallback intent classifier, agent-based tool use, continuous eval/testing pipelines, guardrails, human-in-the-loop escalation
+**Techniques:** RAG, LLM as fallback intent classifier, agent tool use with account actions, continuous testing/eval pipelines, guardrails and scope constraints, human escalation
 
 Source: [carrefour_/_lloyds_banking](https://www.youtube.com/watch?v=SmC6-LS7EtY) · back to [[case-matrix]]
 

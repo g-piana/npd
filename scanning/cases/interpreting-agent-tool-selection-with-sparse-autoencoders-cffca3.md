@@ -6,46 +6,48 @@ year: 2026
 source: zenml
 url: https://www.infoq.com/presentations/explainable-ai-llm-agent-decisions/
 archetype: other
+architecture: other
+ai_tooling: true
 modalities:
 - text
-- code
 deployment: pilot
 sme_score: 1
-buyer: AI/ML platform engineer or AI governance and safety lead
+buyer: AI/ML engineer or agent platform team lead
 techniques:
-- sparse autoencoders (JumpReLU)
-- activation capture via patched vLLM
-- contrastive pair dataset
-- causal activation ablation
+- sparse autoencoders
+- JumpReLU activation
+- contrastive pair analysis
+- activation ablation
 - token-level fuzzing
-- LLM-assisted feature labeling
+- patched vLLM activation capture
 transfer_targets:
-- Regulated financial services (auditing agent decisions)
-- Healthcare AI governance teams
-- Enterprise AI platform and MLOps teams
+- AI safety and audit teams in regulated finance
+- Model risk management in insurance
+- Enterprise AI platform teams
 tags:
 - case
 - case/other
 ---
 # Interpreting Agent Tool Selection with Sparse Autoencoders
 
-**Problem shape:** Turn a language-model agent's internal activations at the moment it picks a tool into human-readable features that show why that tool was chosen, under the constraint that explanations must be grounded in the model's internals rather than its own narrative.
+**Problem shape:** Turn internal model activations at a choice point into human-readable features that explain why an automated decision-maker picked one option over another, under the constraint of needing weight-level access and heavy compute.
 
 | | |
 |---|---|
-| Output / decision | Interpretable feature attributions and descriptions for each agent tool-selection decision, with ablation-based evidence of causal contribution, to support inspection and debugging of agent behavior. |
-| Buyer | AI/ML platform engineer or AI governance and safety lead |
-| Binding constraint | Requires open-weight model access and substantial compute; training data was synthetic and domain-specific; some tool types were left unexplained; results are preliminary and may not generalize. |
+| Output / decision | Interpretable SAE feature attributions and descriptions for why an LLM agent selected a given tool, plus evaluation of whether those features causally affect the choice. |
+| Built as | other |
+| Buyer | AI/ML engineer or agent platform team lead |
+| Binding constraint | Requires open-weight model access, a patched inference server, substantial compute, and synthetic domain-specific training data. Results are preliminary and some tool types remain unexplained. |
 | Deployment | pilot |
 | Value metric | not stated |
-| SME transferability | 1/5: It requires open-weight model internals, SAE training on large activation datasets, and heavy compute, so it fits research and platform teams rather than typical small or mid-sized businesses. |
+| SME transferability | 1/5: This is an open-source interpretability research toolkit that needs model weights, GPU compute and ML expertise, so it only makes sense for AI engineering teams, not for typical small businesses. |
 
 **Could transfer to**
-- Regulated financial services (auditing agent decisions)
-- Healthcare AI governance teams
-- Enterprise AI platform and MLOps teams
+- AI safety and audit teams in regulated finance
+- Model risk management in insurance
+- Enterprise AI platform teams
 
-**Techniques:** sparse autoencoders (JumpReLU), activation capture via patched vLLM, contrastive pair dataset, causal activation ablation, token-level fuzzing, LLM-assisted feature labeling
+**Techniques:** sparse autoencoders, JumpReLU activation, contrastive pair analysis, activation ablation, token-level fuzzing, patched vLLM activation capture
 
 Source: [dataiku](https://www.infoq.com/presentations/explainable-ai-llm-agent-decisions/) · back to [[case-matrix]]
 

@@ -5,48 +5,51 @@ industry: Healthcare
 year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/how-benchling-secured-multi-tenant-ai-agents-with-amazon-bedrock-agentcore/
-archetype: agentic workflow automation
+archetype: other
+architecture: other
+ai_tooling: true
 modalities:
 - code
 - tabular
-- documents/PDF
+- web/app interactions
 deployment: production at scale
-sme_score: 3
-buyer: Head of security / platform engineering lead at a life sciences software vendor
+sme_score: 2
+buyer: Head of platform security / engineering lead at a life sciences software company
 techniques:
-- Managed code interpreter sandbox (Bedrock AgentCore)
-- Separate AWS account for untrusted code
-- No-internet VPC with restricted VPC endpoints
-- DNS firewall default-deny
-- Per-job temporary STS credentials
-- gVisor container isolation (pre-existing layer)
+- Managed sandboxed code interpreter (Bedrock AgentCore)
+- Separate AWS account isolation
+- VPC with no internet or NAT egress
+- Route 53 DNS Firewall deny/allow/default-deny
+- VPC endpoint policies
+- Per-job STS temporary credentials
 transfer_targets:
-- Financial analytics SaaS offering AI-written data analysis on client data
-- Legal or e-discovery platforms running AI-generated processing scripts
-- Analytics/BI vendors with natural-language-to-code features for multiple customers
+- Fintech SaaS platforms running customer-defined analytics scripts
+- Data analytics and BI vendors offering AI-generated queries or notebooks
+- Education and coding-assessment platforms executing student or user code
 tags:
 - case
-- case/agentic-workflow-automation
+- case/other
 ---
 # Securing Multi-Tenant AI-Generated Code Execution
 
-**Problem shape:** Turn untrusted, machine-written analysis code from many separate customers into safely executed results under strict per-customer data isolation and no data-exfiltration paths.
+**Problem shape:** Turn untrusted, machine-generated code from many separate customers into safely executed results under strict tenant isolation and no-data-exfiltration constraints.
 
 | | |
 |---|---|
-| Output / decision | Sandboxed execution results (calculations and data analyses) from AI-generated scientific code, run in ephemeral sessions with access limited to the dispatching tenant's data. |
-| Buyer | Head of security / platform engineering lead at a life sciences software vendor |
-| Binding constraint | Compliance and security: preventing cross-tenant data access and exfiltration (including DNS tunneling) across thousands of tenants without per-tenant IAM role sprawl or exposing the production account. |
+| Output / decision | Isolated, ephemeral execution of AI-generated scientific code that returns computed results while granting each job access only to its own tenant's data. |
+| Built as | other |
+| Buyer | Head of platform security / engineering lead at a life sciences software company |
+| Binding constraint | Security and compliance: preventing cross-tenant data access and exfiltration (including DNS tunneling) from untrusted code without per-tenant IAM role sprawl or exposing the production account. |
 | Deployment | production at scale |
-| Value metric | 600+ execution sessions per day across 250+ tenants per week; zero reported security incidents or cross-tenant data leakage since early April 2026 (vendor-reported). |
-| SME transferability | 3/5: Any SaaS vendor letting an LLM run code on customer data faces this problem and the pattern relies on managed cloud services, but it requires cloud security expertise and is more of an infrastructure blueprint than a packaged product. |
+| Value metric | 600+ execution sessions per day across 250+ tenants per week; zero reported security incidents or cross-tenant data leakage since April 2026 deployment (vendor-reported) |
+| SME transferability | 2/5: This is infrastructure security hardening for a multi-tenant platform on AWS that needs an in-house cloud engineering team, so it is not something an SME owner would buy from an ad; it only suits software vendors running agent-generated code for many customers. |
 
 **Could transfer to**
-- Financial analytics SaaS offering AI-written data analysis on client data
-- Legal or e-discovery platforms running AI-generated processing scripts
-- Analytics/BI vendors with natural-language-to-code features for multiple customers
+- Fintech SaaS platforms running customer-defined analytics scripts
+- Data analytics and BI vendors offering AI-generated queries or notebooks
+- Education and coding-assessment platforms executing student or user code
 
-**Techniques:** Managed code interpreter sandbox (Bedrock AgentCore), Separate AWS account for untrusted code, No-internet VPC with restricted VPC endpoints, DNS firewall default-deny, Per-job temporary STS credentials, gVisor container isolation (pre-existing layer)
+**Techniques:** Managed sandboxed code interpreter (Bedrock AgentCore), Separate AWS account isolation, VPC with no internet or NAT egress, Route 53 DNS Firewall deny/allow/default-deny, VPC endpoint policies, Per-job STS temporary credentials
 
 Source: [benchling](https://aws.amazon.com/blogs/machine-learning/how-benchling-secured-multi-tenant-ai-agents-with-amazon-bedrock-agentcore/) · back to [[case-matrix]]
 

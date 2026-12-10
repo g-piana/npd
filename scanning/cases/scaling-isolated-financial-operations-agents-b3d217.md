@@ -5,50 +5,52 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/how-duco-transforms-financial-data-automation-with-amazon-bedrock-agentcore/
-archetype: agentic workflow automation
+archetype: multi-step back-office automation
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - tabular
 - documents/PDF
 - text
 - code
-- web/app interactions
 deployment: production at scale
 sme_score: 3
 buyer: head of reconciliation / financial operations manager
 techniques:
-- multi-agent orchestration
-- multi-model routing (Opus/Sonnet/Haiku/Nova)
-- MCP tool servers behind gateway
+- multi-model routing by task
+- MCP tool servers behind a gateway
 - on-demand skill loading for context reduction
-- per-tenant isolated runtimes
+- per-tenant agent runtimes
 - human-in-the-loop review
+- LangGraph agents
 transfer_targets:
-- accounts payable/receivable teams in mid-size companies
-- insurance claims operations
-- logistics freight invoice and shipment-exception handling
+- Accounts payable and bookkeeping firms matching invoices to payments
+- E-commerce and marketplace finance teams reconciling payouts
+- Insurance and healthcare billing operations matching claims and remittances
 tags:
 - case
-- case/agentic-workflow-automation
+- case/multi-step-back-office-automation
 ---
 # Scaling Isolated Financial Operations Agents
 
-**Problem shape:** Turn messy, variable-format records and legacy configurations into working matching setups and triaged, evidence-backed exception cases under strict per-customer data isolation and human final sign-off.
+**Problem shape:** Turn messy, variable-format data files and mismatched records into configured matching processes and evidence-backed proposed resolutions under strict per-customer isolation and regulatory controls.
 
 | | |
 |---|---|
-| Output / decision | Configured reconciliation processes migrated from legacy spreadsheets/macros, plus grouped and triaged exceptions with likely-cause explanations and a proposed resolution or escalation with supporting evidence for analyst approval. |
+| Output / decision | Configured reconciliation processes migrated from legacy setups and spreadsheet macros, plus triaged and grouped exceptions with likely cause, proposed resolution or escalation and supporting evidence for analyst review. |
+| Built as | agent / multi-agent |
 | Buyer | head of reconciliation / financial operations manager |
-| Binding constraint | Regulated multi-tenant environment requiring strict per-client isolation, identity-checked tool access and compliance (SOC 2, DORA, data residency), combined with variable input formats and agent context/token cost. |
+| Binding constraint | Tenant isolation and regulatory compliance (SOC 2, DORA, data residency) in a high-stakes setting, together with variable input formats that fixed ML models handled poorly and a large agent context that needed cutting. |
 | Deployment | production at scale |
-| Value metric | Reconciliation deployments up to 10x faster; one global bank reported 70% lower onboarding costs and >20% higher straight-through processing; agent context cut from ~200,000 to ~20,000 tokens (vendor-reported, no independent validation). |
-| SME transferability | 3/5: The pattern of agent-based exception triage with human sign-off and migration of legacy spreadsheet logic is broadly useful, but the heavy per-tenant isolation architecture and deep platform integration assume a vendor with an established data platform and engineering team. |
+| Value metric | Reconciliation deployments up to 10x faster; one global bank reported 70% lower onboarding costs and over 20% higher straight-through processing; agent context cut from about 200,000 to 20,000 tokens (vendor-reported, no independent validation). |
+| SME transferability | 3/5: Exception triage and legacy-setup migration apply to any business that reconciles data, but the per-tenant isolation, integrations and compliance setup make it a technical, enterprise-leaning product rather than an ad-driven purchase for SMEs. |
 
 **Could transfer to**
-- accounts payable/receivable teams in mid-size companies
-- insurance claims operations
-- logistics freight invoice and shipment-exception handling
+- Accounts payable and bookkeeping firms matching invoices to payments
+- E-commerce and marketplace finance teams reconciling payouts
+- Insurance and healthcare billing operations matching claims and remittances
 
-**Techniques:** multi-agent orchestration, multi-model routing (Opus/Sonnet/Haiku/Nova), MCP tool servers behind gateway, on-demand skill loading for context reduction, per-tenant isolated runtimes, human-in-the-loop review
+**Techniques:** multi-model routing by task, MCP tool servers behind a gateway, on-demand skill loading for context reduction, per-tenant agent runtimes, human-in-the-loop review, LangGraph agents
 
 Source: [duco](https://aws.amazon.com/blogs/machine-learning/how-duco-transforms-financial-data-automation-with-amazon-bedrock-agentcore/) · back to [[case-matrix]]
 

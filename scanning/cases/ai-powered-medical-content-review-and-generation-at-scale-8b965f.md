@@ -6,46 +6,49 @@ year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/scaling-medical-content-review-at-flo-health-with-amazon-bedrock-part-2/
 archetype: generation & drafting
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
 - documents/PDF
 deployment: production at scale
 sme_score: 4
-buyer: head of medical content / medical affairs lead
+buyer: Head of medical content / content operations manager
 techniques:
-- multi-agent LLM judges
+- specialized LLM judges per review dimension
 - RAG over guidelines and trusted sources
-- per-judge prompts with few-shot examples
+- per-judge few-shot examples and prompts
 - tiered model selection by risk and cost
-- human-in-the-loop review interface
-- serverless orchestration with Step Functions
+- human-in-the-loop review UI
+- Step Functions orchestration
 transfer_targets:
 - Financial services marketing compliance review
-- Legal and regulatory document review
-- Education and training content QA
+- Legal or HR policy document review
+- Food and supplement labeling and claims review
 tags:
 - case
 - case/generation-and-drafting
 ---
 # AI-Powered Medical Content Review and Generation at Scale
 
-**Problem shape:** Turn drafted expert-domain content into annotated, source-linked review findings and rewritten drafts under a scarce supply of qualified human reviewers and strict accuracy requirements.
+**Problem shape:** Turn drafted expert-domain articles into annotated, issue-flagged reviews and compliant drafts under a scarce-expert review capacity and strict accuracy requirements.
 
 | | |
 |---|---|
-| Output / decision | Per-dimension issue annotations (medical accuracy, legal compliance, brand style) with links to trusted sources, shown to expert reviewers for approval, plus RAG-generated content drafts that integrate with the CMS. |
-| Buyer | head of medical content / medical affairs lead |
-| Binding constraint | Scarce and costly qualified medical reviewers, combined with the need for very high accuracy and trust. Review took about seven working days per article against a 10-point checklist. |
+| Output / decision | Per-dimension review annotations with highlighted issues and source links for human expert approval, plus RAG-generated content drafts that follow guidelines. |
+| Built as | agent / multi-agent |
+| Buyer | Head of medical content / content operations manager |
+| Binding constraint | Scarce, costly medical experts and a high accuracy and safety bar, so AI output must be verifiable against trusted sources with human sign-off. |
 | Deployment | production at scale |
-| Value metric | 60% reduction in review time; content throughput tripled without growing the medical team; 80% fewer routine compliance corrections. |
-| SME transferability | 4/5: Any business with regulated or brand-sensitive content and a bottleneck in expert review (e.g. checking drafts against a guideline and reference set) could use modular LLM judges plus RAG, though the quality of the guideline corpus and the need for domain experts still limit it. |
+| Value metric | 60% reduction in review time, 3x content throughput without expanding the medical team, 80% fewer routine compliance corrections. |
+| SME transferability | 4/5: Checking drafted content against a company's own rulebook and trusted sources with a human approval step applies to many small businesses with regulated or brand-sensitive content, though it needs a CMS integration and a curated guideline set. |
 
 **Could transfer to**
 - Financial services marketing compliance review
-- Legal and regulatory document review
-- Education and training content QA
+- Legal or HR policy document review
+- Food and supplement labeling and claims review
 
-**Techniques:** multi-agent LLM judges, RAG over guidelines and trusted sources, per-judge prompts with few-shot examples, tiered model selection by risk and cost, human-in-the-loop review interface, serverless orchestration with Step Functions
+**Techniques:** specialized LLM judges per review dimension, RAG over guidelines and trusted sources, per-judge few-shot examples and prompts, tiered model selection by risk and cost, human-in-the-loop review UI, Step Functions orchestration
 
 Source: [flo_health](https://aws.amazon.com/blogs/machine-learning/scaling-medical-content-review-at-flo-health-with-amazon-bedrock-part-2/) · back to [[case-matrix]]
 

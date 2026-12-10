@@ -5,47 +5,51 @@ industry: E-commerce
 year: 2026
 source: zenml
 url: https://engineering.zalando.com/posts/2026/03/search-quality-assurance-with-llm-judge.html
-archetype: classification & triage
+archetype: anomaly & inspection
+architecture: single LLM call
+ai_tooling: false
 modalities:
 - text
 - images
 - tabular
 deployment: production limited
-sme_score: 4
-buyer: search product owner / head of search quality
+sme_score: 3
+buyer: search quality / e-commerce product manager
 techniques:
-- LLM-as-a-judge (GPT-4o multimodal)
-- NER-attribute query grouping for test-set design
-- LLM query translation with NER tag comparison
+- LLM-as-a-judge
+- multimodal relevance scoring (text + images)
+- NER-based query intent grouping
+- LLM query translation
 - Airflow orchestration on Kubernetes
-- result and model-call caching
+- caching
 transfer_targets:
-- Online marketplaces and retailers launching in new countries
-- SaaS knowledge-base or help-center search teams
-- Job boards and real-estate or travel listing portals
+- Marketplace and retail catalog search teams entering new countries
+- Travel and hotel booking platforms localizing search
+- Enterprise or intranet search and documentation teams
 tags:
 - case
-- case/classification-and-triage
+- case/anomaly-and-inspection
 ---
 # Multilingual Search Quality Evaluation with an LLM-as-a-Judge
 
-**Problem shape:** Turn a sample of representative user search phrases plus the results a not-yet-launched search system returns for them into relevance scores and root-cause diagnostics, under the constraint that no local usage data or human reviewers are available at scale.
+**Problem shape:** Turn a sample of real search queries from similar markets, translated as needed, into relevance scores and root-cause diagnostics for a search engine, under a lack of local user data and human review capacity.
 
 | | |
 |---|---|
-| Output / decision | Per-result 0-4 relevance scores for each test query, aggregated into per-market reports that flag likely causes of poor search (unrecognized terms, lemmatization problems, discoverability gaps) before launch. |
-| Buyer | search product owner / head of search quality |
-| Binding constraint | No local query or engagement data in new markets before launch, and manual expert review was labor-intensive and not repeatable; the LLM judge is not validated against humans in the text. |
+| Output / decision | Per-result 0-4 relevance scores aggregated by market and intent segment, with reports flagging unrecognized terms, lemmatization problems and discoverability gaps before launch. |
+| Built as | single LLM call |
+| Buyer | search quality / e-commerce product manager |
+| Binding constraint | No local query or engagement data in new markets, manual expert review does not scale, and the judge's scores lack detailed validation against humans. |
 | Deployment | production limited |
-| Value metric | 1,500 search segments evaluated per market across 3 markets; full run takes about 3-5 hours and costs around $250 (per Zalando). |
-| SME transferability | 4/5: Any business with an on-site product or content search entering a new language or market could use a hosted LLM judge to score results from sampled queries, though the NER-based test-set generation and Airflow/Kubernetes stack are tailored to a large retailer and judge accuracy is unvalidated. |
+| Value metric | Full run takes about 3-5 hours and costs about $250, covering 1,500 search segments per market across three markets. |
+| SME transferability | 3/5: Using an LLM to judge search relevance from product text and images is reusable for any online shop with a catalog and a search box, but it needs search API integration, a test-set design and technical setup, and the judge is not validated against humans. |
 
 **Could transfer to**
-- Online marketplaces and retailers launching in new countries
-- SaaS knowledge-base or help-center search teams
-- Job boards and real-estate or travel listing portals
+- Marketplace and retail catalog search teams entering new countries
+- Travel and hotel booking platforms localizing search
+- Enterprise or intranet search and documentation teams
 
-**Techniques:** LLM-as-a-judge (GPT-4o multimodal), NER-attribute query grouping for test-set design, LLM query translation with NER tag comparison, Airflow orchestration on Kubernetes, result and model-call caching
+**Techniques:** LLM-as-a-judge, multimodal relevance scoring (text + images), NER-based query intent grouping, LLM query translation, Airflow orchestration on Kubernetes, caching
 
 Source: [zalando](https://engineering.zalando.com/posts/2026/03/search-quality-assurance-with-llm-judge.html) · back to [[case-matrix]]
 

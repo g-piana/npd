@@ -6,48 +6,50 @@ year: 2026
 source: zenml
 url: https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/
 archetype: recommendation & ranking
+architecture: RAG pipeline
+ai_tooling: false
 modalities:
 - tabular
 - time-series/sensor
-- graph
 deployment: production at scale
-sme_score: 2
-buyer: ads ranking / machine learning engineering lead
+sme_score: 1
+buyer: head of ads ranking / ads machine-learning engineering lead
 techniques:
-- retrieval-augmented design pattern
-- query-conditioned relevance scoring
-- maximal marginal relevance diversification
+- query-conditioned retrieval
 - vector index nearest-neighbor search
+- maximal marginal relevance diversification
+- time-bucketed history units (weekly aggregation)
 - embedding quantization
-- time-based history aggregation (daily to weekly units)
 - asynchronous indexing
+- retrieval-based second-pass training
 transfer_targets:
-- E-commerce product recommendation (merchandising/personalization team)
-- Streaming or media content ranking (product manager)
-- Fintech or banking next-best-offer targeting (marketing analytics lead)
+- large e-commerce marketplaces (product recommendation)
+- streaming/media platforms (content ranking)
+- fintech apps (personalised offers)
 tags:
 - case
 - case/recommendation-and-ranking
 ---
 # Retrieval-Based Long-History Context for Ads Ranking
 
-**Problem shape:** Turn a very long per-person event history into a small, relevant yet non-redundant context subset for a scoring model under tight per-request latency and storage budgets.
+**Problem shape:** Turn a very long per-person behavior history into a small, relevant and diverse subset of context for each scoring request under tight latency and storage budgets.
 
 | | |
 |---|---|
-| Output / decision | A compact set of retrieved historical engagement embeddings supplied as features (inference) or older training examples (training) to ads-ranking models, improving ranking of which ad to show. |
-| Buyer | ads ranking / machine learning engineering lead |
-| Binding constraint | Latency, storage and compute costs that scale linearly to quadratically with history length, plus catastrophic forgetting of older patterns in models trained on rolling windows. |
+| Output / decision | Retrieved, diversified historical engagement embeddings supplied as features (or older training examples) to ads-ranking models, improving which ads are ranked and shown. |
+| Built as | RAG pipeline |
+| Buyer | head of ads ranking / ads machine-learning engineering lead |
+| Binding constraint | Tight per-request latency and storage/compute costs that grow linearly to quadratically with history length, plus forgetting of older patterns in models trained on rolling windows. |
 | Deployment | production at scale |
-| Value metric | Company-reported ~1% CTR lift on Facebook Feed and Reels ads and a 1.2% conversion-rate lift; limited evaluation detail (no sample sizes, durations or confidence intervals). |
-| SME transferability | 2/5: The shape (retrieve relevant, diverse slices of long user history for a ranker) is general, but it relies on massive event logs, custom ranking models and vector-serving infrastructure that most small/mid businesses lack. |
+| Value metric | Reported ~1% CTR lift on Facebook Feed and Reels ads and a 1.2% conversion-rate lift (company-reported, limited evaluation detail). |
+| SME transferability | 1/5: It requires huge per-user engagement logs, a custom vector-retrieval infrastructure and in-house ranking models at massive scale, so it only makes sense inside a large tech organisation. |
 
 **Could transfer to**
-- E-commerce product recommendation (merchandising/personalization team)
-- Streaming or media content ranking (product manager)
-- Fintech or banking next-best-offer targeting (marketing analytics lead)
+- large e-commerce marketplaces (product recommendation)
+- streaming/media platforms (content ranking)
+- fintech apps (personalised offers)
 
-**Techniques:** retrieval-augmented design pattern, query-conditioned relevance scoring, maximal marginal relevance diversification, vector index nearest-neighbor search, embedding quantization, time-based history aggregation (daily to weekly units), asynchronous indexing
+**Techniques:** query-conditioned retrieval, vector index nearest-neighbor search, maximal marginal relevance diversification, time-bucketed history units (weekly aggregation), embedding quantization, asynchronous indexing, retrieval-based second-pass training
 
 Source: [meta](https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/) · back to [[case-matrix]]
 

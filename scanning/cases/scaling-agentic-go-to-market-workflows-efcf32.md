@@ -5,49 +5,52 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=qjPcaZf_plo
-archetype: agentic workflow automation
+archetype: multi-step back-office automation
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
-- tabular
 - web/app interactions
+- tabular
 - code
 deployment: production at scale
 sme_score: 4
 buyer: go-to-market engineer / revenue operations lead
 techniques:
-- LLM web-research agents with structured output
+- web-research agents with structured output
 - coding-agent harness with CLI in cloud sandbox
 - LangSmith tracing and evals
-- throttling with pause/resume and job queues
-- entity resolution data-context layer
-- MCP and CLI for external agents
+- throttling with pause/resume on rate limits
+- entity resolution across CRM and call data
+- queue-based durable execution (BullMQ)
 transfer_targets:
-- Recruiting and talent sourcing teams
-- Procurement and vendor due diligence
-- Real estate or commercial lending lead research
+- Recruiting agencies sourcing and screening candidates
+- Commercial real estate brokers researching owners and tenants
+- Procurement teams vetting and enriching supplier lists
 tags:
 - case
-- case/agentic-workflow-automation
+- case/multi-step-back-office-automation
 ---
 # Scaling Agentic Go-to-Market Workflows
 
-**Problem shape:** Turn a list of entities and a natural-language goal into enriched, qualified records and assembled multi-step workflows under bursty load, provider rate limits, and unproven outcome measurement.
+**Problem shape:** Turn a vague request about finding, researching and qualifying prospect companies and contacts into structured records and runnable multi-step workflows, under bursty load, shared-tenant fairness and model-cost limits.
 
 | | |
 |---|---|
-| Output / decision | Structured table cells (e.g., CEO name, business classification, fit-to-target-profile judgment) and agent-built tables, columns and outbound campaign workflows assembled via a CLI in a cloud sandbox. |
+| Output / decision | Structured enrichment and qualification results written into tables, plus agent-built tables, columns and outbound campaign workflows assembled via a CLI. |
+| Built as | agent / multi-agent |
 | Buyer | go-to-market engineer / revenue operations lead |
-| Binding constraint | Long-horizon workflow composition with limited context, bursty high-volume inference with provider rate limits and noisy-neighbor risk, hard-to-evaluate agent behavior, and no systematic link between agent-built campaigns and downstream outcomes. |
+| Binding constraint | Long-horizon workflows need an expressive tool set and customer data context. Bursty inference load, provider rate limits, noisy-neighbor fairness and cost all have to be managed, and agent behavior is hard to judge from end outcomes alone. |
 | Deployment | production at scale |
 | Value metric | not stated |
-| SME transferability | 4/5: Row-wise web research and enrichment agents that fill structured columns are already sold to small teams, though the full sandboxed workflow-building agent depends on Clay's platform, datasets and integrations, and the text provides no controlled results. |
+| SME transferability | 4/5: Small sales teams widely need prospect research, enrichment and qualification from public web data and a CRM, and a hosted product could deliver it quickly. The long-horizon sandboxed workflow-building agent and the burst and tenancy infrastructure are more complex, and the source gives no outcome metrics. |
 
 **Could transfer to**
-- Recruiting and talent sourcing teams
-- Procurement and vendor due diligence
-- Real estate or commercial lending lead research
+- Recruiting agencies sourcing and screening candidates
+- Commercial real estate brokers researching owners and tenants
+- Procurement teams vetting and enriching supplier lists
 
-**Techniques:** LLM web-research agents with structured output, coding-agent harness with CLI in cloud sandbox, LangSmith tracing and evals, throttling with pause/resume and job queues, entity resolution data-context layer, MCP and CLI for external agents
+**Techniques:** web-research agents with structured output, coding-agent harness with CLI in cloud sandbox, LangSmith tracing and evals, throttling with pause/resume on rate limits, entity resolution across CRM and call data, queue-based durable execution (BullMQ)
 
 Source: [clay](https://www.youtube.com/watch?v=qjPcaZf_plo) · back to [[case-matrix]]
 

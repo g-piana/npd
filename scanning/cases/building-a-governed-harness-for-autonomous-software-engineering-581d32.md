@@ -5,49 +5,52 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://tech.orbitalwitness.com/posts/2026-07-22-grading-ourselves-against-the-harness-engineering-playbook
-archetype: agentic workflow automation
+archetype: generation & drafting
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - code
 - text
 - web/app interactions
 - images
-deployment: production at scale
-sme_score: 3
-buyer: VP of engineering / head of engineering
+deployment: production limited
+sme_score: 2
+buyer: VP of Engineering / head of engineering
 techniques:
-- repo-level AGENTS.md with progressive context disclosure
-- on-demand agent skills
+- AGENTS.md progressive-disclosure context
+- on-demand skills
 - isolated Docker worktrees with full app stack
-- multi-agent finder/skeptic bug hunting
-- test-first fix with browser/screenshot verification
-- CI-triggered agent workflows with permission guardrails
+- adversarial finder/skeptic agents
+- test-first fix workflow
+- permission guardrails and cost tracking
 transfer_targets:
-- Software agencies and in-house dev teams at mid-size companies
-- IT/ops teams maintaining internal tools and automation scripts
-- Data/analytics teams maintaining dbt or reporting pipelines
+- Software agencies maintaining client codebases
+- Internal IT teams at mid-size firms
+- SaaS startups with small engineering teams
 tags:
 - case
-- case/agentic-workflow-automation
+- case/generation-and-drafting
 ---
 # Building a Governed Harness for Autonomous Software Engineering
 
-**Problem shape:** Turn a codebase, its repeated defects and user-reported issues into reviewed, evidence-backed code changes under hard limits on what an automated worker may touch or merge.
+**Problem shape:** Turn a software repository, bug reports and nightly code scans into reviewed, tested pull requests under explicit limits on what automated workers may change or merge.
 
 | | |
 |---|---|
-| Output / decision | Pull requests with tests, before/after screenshots and ticket updates for human review and merge; nightly bug findings and documentation/config drift reports. |
-| Buyer | VP of engineering / head of engineering |
-| Binding constraint | Keeping agent output trustworthy and governed: agents need relevant context without prompt bloat, realistic verification against the running app, and explicit authority limits (human-only merges), while the human attention needed for review is not measured. |
-| Deployment | production at scale |
-| Value metric | Weekly merged PRs per contributor rose from about 3 to 6-7 in a legacy repo after enabling the harness; a newer harness-oriented repo averages roughly 3x the legacy repo's throughput (company-reported, not controlled). |
-| SME transferability | 3/5: The pattern (short repo guidance, isolated test environments, human-only merges, skeptic agents) is reusable by any small dev team, but it needs a mature CI setup, a runnable app stack with demo data, and engineering time to build and maintain the harness. |
+| Output / decision | Agent-authored pull requests with tests and before/after screenshot evidence, bug findings, and documentation-drift reports, all submitted for human review and merge. |
+| Built as | agent / multi-agent |
+| Buyer | VP of Engineering / head of engineering |
+| Binding constraint | Keeping agent output trustworthy and governed (verification against the running stack, forbidden paths, human-only merges, revision budgets) while limiting context bloat and the human review attention needed. |
+| Deployment | production limited |
+| Value metric | Weekly merged PRs per contributor rose from about 3 to 6-7 in a legacy repo; a newer harness-oriented repo averages about 3x the legacy throughput (company-reported, not controlled). |
+| SME transferability | 2/5: It requires an in-house engineering team with an existing codebase, CI and a running-stack setup, so only technical buyers could adopt it, and the source gives no controlled evidence of benefit. |
 
 **Could transfer to**
-- Software agencies and in-house dev teams at mid-size companies
-- IT/ops teams maintaining internal tools and automation scripts
-- Data/analytics teams maintaining dbt or reporting pipelines
+- Software agencies maintaining client codebases
+- Internal IT teams at mid-size firms
+- SaaS startups with small engineering teams
 
-**Techniques:** repo-level AGENTS.md with progressive context disclosure, on-demand agent skills, isolated Docker worktrees with full app stack, multi-agent finder/skeptic bug hunting, test-first fix with browser/screenshot verification, CI-triggered agent workflows with permission guardrails
+**Techniques:** AGENTS.md progressive-disclosure context, on-demand skills, isolated Docker worktrees with full app stack, adversarial finder/skeptic agents, test-first fix workflow, permission guardrails and cost tracking
 
 Source: [orbital](https://tech.orbitalwitness.com/posts/2026-07-22-grading-ourselves-against-the-harness-engineering-playbook) · back to [[case-matrix]]
 

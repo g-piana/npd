@@ -6,47 +6,49 @@ year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/how-cohere-health-digitizes-clinical-policies-using-amazon-bedrock-agentcore/
 archetype: extraction & structuring
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - documents/PDF
 - text
 deployment: production at scale
-sme_score: 3
+sme_score: 2
 buyer: health plan clinical policy / utilization management director
 techniques:
-- LLM agents (LangChain)
-- multi-tenant microVM isolation (AgentCore Runtime)
-- tool gateway
-- session memory
-- reusable agent skills (open standard)
-- human-in-the-loop review
-- continuous evaluation workflows
+- LangChain agents
+- Amazon Bedrock AgentCore runtime with microVM isolation
+- Agent Skills open standard
+- Tool gateway
+- Session memory and prompt caching
+- Human-in-the-loop correction and evals
 transfer_targets:
-- insurance underwriting guideline digitization
-- legal/compliance teams converting regulations or contracts into checklists
-- procurement or franchise operations turning policy manuals into enforceable rules
+- Insurance underwriting guideline digitization
+- Legal/compliance teams converting regulations into checklists
+- Procurement or contract teams structuring supplier policy terms
 tags:
 - case
 - case/extraction-and-structuring
 ---
 # Multi-Tenant AI Agent Architecture for Clinical Policy Digitization
 
-**Problem shape:** Turn static, varied, unstructured rule documents into machine-readable structured rules under strict per-customer data isolation and regulatory audit requirements.
+**Problem shape:** Turn static, unstructured policy documents into machine-readable rule structures under strict per-customer data isolation and clinical-accuracy oversight.
 
 | | |
 |---|---|
-| Output / decision | Machine-readable digitized clinical policies (structured coverage criteria) that drive automated prior authorization decisions, produced by agents with human clinical oversight. |
+| Output / decision | Structured, machine-readable clinical policy criteria that drive automated prior authorization decisions, with reviewer correction workflows. |
+| Built as | agent / multi-agent |
 | Buyer | health plan clinical policy / utilization management director |
-| Binding constraint | Strict multi-tenant data isolation and compliance in a high-stakes domain, combined with policies that vary by format, geography, and line of business and change constantly, all against regulatory deadlines. |
+| Binding constraint | Healthcare compliance and tenant data isolation, clinical accuracy that needs human review, and the need to deploy new agents quickly across varied policy formats. |
 | Deployment | production at scale |
 | Value metric | 30% reduction in policy digitization time (2h15m to 1h35m per policy); agent deployment time cut from 3-4 months to 2-6 weeks; thousands of policies digitized |
-| SME transferability | 3/5: Turning messy rule documents into structured, reviewable rules is a widely shared pain and the agent platform pattern is reusable, but the clinical domain knowledge, tenant isolation needs and compliance burden make a full-fidelity copy hard for small businesses. |
+| SME transferability | 2/5: The shape of turning dense rule documents into structured logic is general, but this case relies on a multi-tenant agent platform, deep clinical domain skills and regulated health-plan customers, so it is hard to sell as a simple SME product. |
 
 **Could transfer to**
-- insurance underwriting guideline digitization
-- legal/compliance teams converting regulations or contracts into checklists
-- procurement or franchise operations turning policy manuals into enforceable rules
+- Insurance underwriting guideline digitization
+- Legal/compliance teams converting regulations into checklists
+- Procurement or contract teams structuring supplier policy terms
 
-**Techniques:** LLM agents (LangChain), multi-tenant microVM isolation (AgentCore Runtime), tool gateway, session memory, reusable agent skills (open standard), human-in-the-loop review, continuous evaluation workflows
+**Techniques:** LangChain agents, Amazon Bedrock AgentCore runtime with microVM isolation, Agent Skills open standard, Tool gateway, Session memory and prompt caching, Human-in-the-loop correction and evals
 
 Source: [cohere_health](https://aws.amazon.com/blogs/machine-learning/how-cohere-health-digitizes-clinical-policies-using-amazon-bedrock-agentcore/) · back to [[case-matrix]]
 

@@ -6,44 +6,46 @@ year: 2026
 source: zenml
 url: https://x.com/TolokaAI/status/2121248739083923842
 archetype: conversation & support
+architecture: fine-tuned or small model
+ai_tooling: false
 modalities:
 - text
-deployment: pilot
+deployment: unclear
 sme_score: 3
-buyer: head of customer support operations
+buyer: head of customer support / contact center manager at a bank
 techniques:
-- small language model (4B) post-training
+- small model post-training (4B)
 - agent-run training experiments
 - policy-conditioned conversation evaluation
-- synthetic or curated policy data (unspecified)
-- benchmark comparison against proprietary LLM
+- benchmark vs proprietary LLM
 transfer_targets:
 - insurance claims support
-- telecom or utility customer service
-- healthcare clinic patient-administration helpdesk
+- telecom or utility customer care
+- healthcare clinic patient inquiries
 tags:
 - case
 - case/conversation-and-support
 ---
 # Policy-Constrained Bank Support with a 4B Model
 
-**Problem shape:** Turn customer chat conversations into policy-compliant resolving replies under strict rule adherence, low latency and low per-conversation cost.
+**Problem shape:** Turn customer support conversations into policy-compliant resolved replies under strict rules, low latency and low per-conversation cost.
 
 | | |
 |---|---|
-| Output / decision | Policy-compliant replies that resolve customer support conversations, with no stated escalation or refusal logic. |
-| Buyer | head of customer support operations |
-| Binding constraint | Strict policy compliance on rare edge cases with limited training data coverage, alongside latency and cost pressure versus large proprietary models. |
-| Deployment | pilot |
-| Value metric | Conversation-solved rate rose from 1% to 93.8% (vs 74% for the proprietary comparison model); 1.4 s vs 31 s per conversation; $0.33 vs $19.24 per 1,000 conversations (company-reported, unspecified test set). |
-| SME transferability | 3/5: A small fine-tuned model that follows a written policy is cheap to serve and fits many SMEs, but it needs good policy-labelled conversation data and rigorous edge-case evaluation, and the source gives no evidence of live deployment or verifiable evaluation. |
+| Output / decision | Policy-compliant replies that resolve customer support conversations for a bank |
+| Built as | fine-tuned or small model |
+| Buyer | head of customer support / contact center manager at a bank |
+| Binding constraint | Strict policy compliance with rare policy situations poorly covered by available training data, plus latency and cost versus large proprietary models |
+| Deployment | unclear |
+| Value metric | Conversation-solved rate 1% to 93.8% vs 74% for a proprietary model; 1.4s vs 31s per conversation; $0.33 vs $19.24 per 1,000 conversations (company-reported, unverified) |
+| SME transferability | 3/5: A small policy-following support model is a broadly useful shape for SMEs with rulebook-driven support, but it needs curated policy-specific conversation data and careful evaluation, and the source gives thin detail with no confirmed live deployment. |
 
 **Could transfer to**
 - insurance claims support
-- telecom or utility customer service
-- healthcare clinic patient-administration helpdesk
+- telecom or utility customer care
+- healthcare clinic patient inquiries
 
-**Techniques:** small language model (4B) post-training, agent-run training experiments, policy-conditioned conversation evaluation, synthetic or curated policy data (unspecified), benchmark comparison against proprietary LLM
+**Techniques:** small model post-training (4B), agent-run training experiments, policy-conditioned conversation evaluation, benchmark vs proprietary LLM
 
 Source: [toloka](https://x.com/TolokaAI/status/2121248739083923842) · back to [[case-matrix]]
 

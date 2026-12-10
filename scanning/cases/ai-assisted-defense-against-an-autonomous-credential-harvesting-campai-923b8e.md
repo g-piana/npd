@@ -5,49 +5,52 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
-archetype: agentic workflow automation
+archetype: anomaly & inspection
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
 - tabular
-- web/app interactions
 - code
+- web/app interactions
 deployment: production limited
 sme_score: 3
-buyer: head of security / security operations lead
+buyer: Head of security / security operations lead
 techniques:
-- LLM agent workflow over logs
-- scheduled recurring agent runs
-- indicator correlation/clustering
-- log analysis
-- code-path inspection and draft patching
-- human-in-the-loop review
+- LLM agent over log telemetry
+- scheduled recurring agent workflow
+- indicator correlation and clustering
+- code-path review and patch drafting
+- human-in-the-loop approval
+- incident report generation
 transfer_targets:
-- e-commerce fraud and abuse teams
-- SaaS/API providers with small security teams
-- managed security service providers
+- E-commerce fraud and account-abuse teams
+- SaaS companies with public APIs
+- Managed security service providers for SMEs
 tags:
 - case
-- case/agentic-workflow-automation
+- case/anomaly-and-inspection
 ---
 # AI-assisted defense against an autonomous credential-harvesting campaign
 
-**Problem shape:** Turn fragmented, rotating-identity request logs into a correlated view of one coordinated attacker plus drafted hardening changes, under adversary evasion and a requirement that humans approve production changes.
+**Problem shape:** Turn noisy, fragmented request logs from rotating disposable identities into a correlated view of one coordinated attacker and drafted defensive changes, under human review and fast-moving adversary tactics.
 
 | | |
 |---|---|
-| Output / decision | Incident alerts and correlated indicator lists (accounts, IPs, domains) posted to an incident channel, investigation support, draft code/config hardening changes for engineer review, and technical reports for other targeted organizations. |
-| Buyer | head of security / security operations lead |
-| Binding constraint | Attacker rotated disposable accounts and proxies so activity looked fragmented, and static alert rules struggled to correlate it. Responders also had to verify from cloud audit logs whether probes succeeded, and humans had to approve production changes. |
+| Output / decision | Correlated attacker campaign indicators (accounts, IPs, domains), recurring incident-channel updates, drafted hardening code changes for engineer review, and indicator reports for other targeted organizations. |
+| Built as | agent / multi-agent |
+| Buyer | Head of security / security operations lead |
+| Binding constraint | Attacker rotated accounts and proxies to fragment the signal, so detection and correlation had to keep up with changing infrastructure while a human approved every production change; the account gives no detail on models, validation or evaluation of the agent. |
 | Deployment | production limited |
 | Value metric | not stated |
-| SME transferability | 3/5: Scheduled agent runs that correlate log indicators and draft fixes for human review could be packaged for small security teams, but the account gives no model, evaluation or architecture detail, and real value depends on access to logs and existing strong controls. |
+| SME transferability | 3/5: Log correlation and incident drafting would help any business running a web app, but it requires a technical or security buyer with log access and integration, and the source is thin on how the agent works or performs. |
 
 **Could transfer to**
-- e-commerce fraud and abuse teams
-- SaaS/API providers with small security teams
-- managed security service providers
+- E-commerce fraud and account-abuse teams
+- SaaS companies with public APIs
+- Managed security service providers for SMEs
 
-**Techniques:** LLM agent workflow over logs, scheduled recurring agent runs, indicator correlation/clustering, log analysis, code-path inspection and draft patching, human-in-the-loop review
+**Techniques:** LLM agent over log telemetry, scheduled recurring agent workflow, indicator correlation and clustering, code-path review and patch drafting, human-in-the-loop approval, incident report generation
 
 Source: [perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) · back to [[case-matrix]]
 

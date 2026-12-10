@@ -6,46 +6,49 @@ year: 2026
 source: zenml
 url: https://www.harvey.ai/blog/fine-tuning-retrieval-models-for-legal-research
 archetype: search, retrieval & QA
+architecture: RAG pipeline
+ai_tooling: false
 modalities:
 - text
 - documents/PDF
 deployment: pilot
 sme_score: 3
-buyer: legal research lead / law firm knowledge management director
+buyer: legal research lead / law firm partner
 techniques:
-- LoRA fine-tuned embedding model
-- fully fine-tuned reranker
-- synthetic question generation with few-shot seeding
+- embedding model fine-tuning (LoRA)
+- cross-encoder reranker fine-tuning
+- synthetic question generation
 - hard-negative mining
-- contrastive loss with KL regularization
 - chunking with overlap and metadata prefix
+- Recall@K / NDCG evaluation
 transfer_targets:
-- Insurance claims and policy-wording research
-- Compliance and regulatory teams in finance
-- Technical support or engineering documentation search
+- Tax and accounting advisory firms searching regulations and rulings
+- Insurance claims and policy research
+- Engineering or compliance teams searching technical standards and regulations
 tags:
 - case
 - case/search-retrieval-and-qa
 ---
 # Fine-Tuning Retrieval Models for Legal Research
 
-**Problem shape:** Turn a natural-language research question and a large pile of long documents into a ranked, budget-limited set of the most relevant source documents under a fixed context-token limit.
+**Problem shape:** Turn a natural-language research question and a huge corpus of long documents into a ranked set of the most relevant supporting documents under a fixed limit on how much text an agent can read.
 
 | | |
 |---|---|
-| Output / decision | A ranked list of relevant case-law passages, with each case counted once, that a research agent reads and cites when composing an answer. |
-| Buyer | legal research lead / law firm knowledge management director |
-| Binding constraint | Generic embedding and reranking models miss domain-specific relevance, and an agent's context budget is limited. Labeled training data is scarce, so synthetic questions and mined hard negatives were needed, and evaluation relied on a small set of lawyer-labeled questions. |
+| Output / decision | Ranked list of relevant case-law passages/cases that an agent reads and cites in a research answer. |
+| Built as | RAG pipeline |
+| Buyer | legal research lead / law firm partner |
+| Binding constraint | Limited agent context budget (token cap) and no customer data allowed for training, so domain adaptation relied on synthetic questions and mined hard negatives. |
 | Deployment | pilot |
-| Value metric | Recall@32K rose from 48.0% to 54.1% and NDCG@10 from 0.317 to 0.360 versus the base Nemotron pair on a Delaware case-law benchmark of 99 lawyer-written questions. An agent using the fine-tuned models cited more labeled cases at every tested token budget. |
-| SME transferability | 3/5: The recipe of synthetic questions, hard negatives and a fine-tuned embedder plus reranker can be reused for any niche document corpus, but it needs ML expertise, GPU training and a labeled evaluation set that most small businesses lack. It is more likely to be packaged as a platform feature than as an off-the-shelf SME product. |
+| Value metric | Recall@32K improved from 48.0% to 54.1% and NDCG@10 from 0.317 to 0.360 versus the base Nemotron pair on a Delaware case-law benchmark (99 questions). |
+| SME transferability | 3/5: Domain-tuned retrieval on a specialised corpus is valuable to any firm with a large document base, but it needs a technical team to generate synthetic training data, fine-tune models and build evals, and the gains are modest and evaluated only on a narrow benchmark. |
 
 **Could transfer to**
-- Insurance claims and policy-wording research
-- Compliance and regulatory teams in finance
-- Technical support or engineering documentation search
+- Tax and accounting advisory firms searching regulations and rulings
+- Insurance claims and policy research
+- Engineering or compliance teams searching technical standards and regulations
 
-**Techniques:** LoRA fine-tuned embedding model, fully fine-tuned reranker, synthetic question generation with few-shot seeding, hard-negative mining, contrastive loss with KL regularization, chunking with overlap and metadata prefix
+**Techniques:** embedding model fine-tuning (LoRA), cross-encoder reranker fine-tuning, synthetic question generation, hard-negative mining, chunking with overlap and metadata prefix, Recall@K / NDCG evaluation
 
 Source: [harvey](https://www.harvey.ai/blog/fine-tuning-retrieval-models-for-legal-research) · back to [[case-matrix]]
 

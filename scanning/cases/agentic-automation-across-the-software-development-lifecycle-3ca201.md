@@ -5,50 +5,53 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://www.wix.engineering/post/from-co-pilot-to-full-automation-how-wix-is-embedding-ai-agents-across-an-engineering-org-at-scale
-archetype: agentic workflow automation
+archetype: multi-step back-office automation
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
-- text
 - code
+- text
 - documents/PDF
-- web/app interactions
 - time-series/sensor
+- web/app interactions
 deployment: production limited
-sme_score: 3
-buyer: VP of Engineering / head of developer platform
+sme_score: 2
+buyer: VP of engineering / platform engineering lead
 techniques:
 - coding-agent harnesses
-- agent-ready repo docs (AGENTS.md, progressive disclosure)
-- MCP tools and curated plugins
+- agent-ready repo docs (AGENTS.md, design logs)
+- MCP tools and plugins
 - background coding agent API
-- LLM-based PR review in GitHub Actions
+- LLM PR review with GitHub Actions and Codex
 - human-in-the-loop review
 transfer_targets:
-- IT operations / managed service providers
-- Data and analytics engineering teams
-- Industrial automation (PLC) software teams
+- Software agencies and mid-size dev teams
+- IT operations and managed service providers
+- Data and analytics teams maintaining many pipelines
 tags:
 - case
-- case/agentic-workflow-automation
+- case/multi-step-back-office-automation
 ---
 # Agentic Automation Across the Software Development Lifecycle
 
-**Problem shape:** Turn work requests, code changes, build failures and production alerts into proposed fixes, reviews and root-cause diagnoses under a requirement that humans stay accountable and agents get consistent, bounded context across thousands of repositories.
+**Problem shape:** Turn work requests, code changes, build failures and production alerts into proposed fixes, reviews and root-cause diagnoses under the constraint of a huge codebase with thousands of services and human accountability for outcomes.
 
 | | |
 |---|---|
-| Output / decision | Pull requests, code review feedback, CI failure root-cause hypotheses with optional automated fix attempts, and production alert root-cause analyses, all gated by human review. |
-| Buyer | VP of Engineering / head of developer platform |
-| Binding constraint | Giving agents enough codebase context and consistent guardrails across 2,500+ microservices and many teams, while keeping engineers accountable for outcomes and avoiding configuration drift. |
+| Output / decision | Pull requests with code changes, line-by-line PR review feedback and summaries, CI failure root-cause hypotheses with fix attempts, and alert root-cause identification. |
+| Built as | agent / multi-agent |
+| Buyer | VP of engineering / platform engineering lead |
+| Binding constraint | Giving agents enough codebase and architectural context across a 2,500+ microservice monorepo while keeping practices consistent and keeping humans in control through review guardrails. |
 | Deployment | production limited |
-| Value metric | Over 85% correctness in root-cause identification for a monitoring use case; 17% improvement in P90 alert MTTR (company-reported, with no stated baseline, sample or attribution). |
-| SME transferability | 3/5: Pieces such as agent-ready repo docs, PR review bots and CI failure triage are packageable for smaller engineering teams, but the platform-wide orchestration and monitoring integrations assume large-org infrastructure and a dedicated platform team. |
+| Value metric | Over 85% root-cause correctness in one monitoring use case and 17% improvement in P90 alert MTTR (company-reported; sample, baseline and period not specified). |
+| SME transferability | 2/5: The pattern depends on a large engineering organisation with a big codebase, platform team and internal tooling, so small businesses would only benefit via off-the-shelf coding-agent products rather than this custom platform. |
 
 **Could transfer to**
-- IT operations / managed service providers
-- Data and analytics engineering teams
-- Industrial automation (PLC) software teams
+- Software agencies and mid-size dev teams
+- IT operations and managed service providers
+- Data and analytics teams maintaining many pipelines
 
-**Techniques:** coding-agent harnesses, agent-ready repo docs (AGENTS.md, progressive disclosure), MCP tools and curated plugins, background coding agent API, LLM-based PR review in GitHub Actions, human-in-the-loop review
+**Techniques:** coding-agent harnesses, agent-ready repo docs (AGENTS.md, design logs), MCP tools and plugins, background coding agent API, LLM PR review with GitHub Actions and Codex, human-in-the-loop review
 
 Source: [wix](https://www.wix.engineering/post/from-co-pilot-to-full-automation-how-wix-is-embedding-ai-agents-across-an-engineering-org-at-scale) · back to [[case-matrix]]
 

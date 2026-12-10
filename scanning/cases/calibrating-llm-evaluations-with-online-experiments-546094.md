@@ -6,46 +6,48 @@ year: 2026
 source: zenml
 url: https://engineering.atspotify.com/2026/5/better-experiments-with-llm-evals-a-funnel-not-a-fork/
 archetype: other
+architecture: other
+ai_tooling: true
 modalities:
 - text
 - tabular
-- web/app interactions
 deployment: unclear
-sme_score: 3
-buyer: head of experimentation / product analytics lead
+sme_score: 2
+buyer: Head of experimentation / AI product engineering lead
 techniques:
 - LLM-as-judge
-- rubric-based evaluation
 - A/B testing
-- guardrail metrics
+- offline evaluation funnel
 - judge-vs-experiment calibration
+- guardrail metrics
 transfer_targets:
-- e-commerce teams testing LLM-generated product descriptions or search
-- SaaS product managers shipping AI assistant features
-- marketing leads testing LLM-generated email or ad copy
+- E-commerce teams testing AI product recommendations
+- SaaS companies shipping LLM support features
+- Online marketplaces ranking and search teams
 tags:
 - case
 - case/other
 ---
 # Calibrating LLM Evaluations with Online Experiments
 
-**Problem shape:** Turn automated quality scores on candidate outputs and live controlled-experiment results into a ship/no-ship decision under limited experiment capacity and unreliable proxy scores.
+**Problem shape:** Turn cheap automated quality scores from candidate outputs into a trustworthy ship/no-ship decision by checking them against real-user experiment outcomes under limited experiment capacity.
 
 | | |
 |---|---|
-| Output / decision | Decisions on which candidate AI-driven product changes to advance to online A/B tests and which to ship, plus calibration feedback on whether LLM judge rubrics track real user and business outcomes. |
-| Buyer | head of experimentation / product analytics lead |
-| Binding constraint | Offline LLM judge scores are only proxies for user outcomes, and A/B test capacity is scarce, so judges must be calibrated against experiment results and guardrail metrics. |
+| Output / decision | Judge scores used to screen candidate AI changes before A/B tests, plus calibration feedback that shows where the judge's scores diverge from user and business outcomes, guiding rubric refinements and ship/rollback decisions. |
+| Built as | other |
+| Buyer | Head of experimentation / AI product engineering lead |
+| Binding constraint | Offline LLM-judge scores are only proxies for user outcomes, and A/B test capacity is scarce, so judges need ongoing calibration against experiment results and guardrail metrics. |
 | Deployment | unclear |
 | Value metric | not stated |
-| SME transferability | 3/5: The funnel of cheap LLM judging followed by a controlled test and judge calibration is generic and easy to adopt, but it needs enough traffic for A/B tests and the source describes a practice, not a packaged deployed system. |
+| SME transferability | 2/5: The method presupposes enough traffic for A/B tests and an in-house AI team building LLM features, so it fits large tech organisations rather than typical SMEs; the article also describes a practice rather than a measured system. |
 
 **Could transfer to**
-- e-commerce teams testing LLM-generated product descriptions or search
-- SaaS product managers shipping AI assistant features
-- marketing leads testing LLM-generated email or ad copy
+- E-commerce teams testing AI product recommendations
+- SaaS companies shipping LLM support features
+- Online marketplaces ranking and search teams
 
-**Techniques:** LLM-as-judge, rubric-based evaluation, A/B testing, guardrail metrics, judge-vs-experiment calibration
+**Techniques:** LLM-as-judge, A/B testing, offline evaluation funnel, judge-vs-experiment calibration, guardrail metrics
 
 Source: [spotify](https://engineering.atspotify.com/2026/5/better-experiments-with-llm-evals-a-funnel-not-a-fork/) · back to [[case-matrix]]
 

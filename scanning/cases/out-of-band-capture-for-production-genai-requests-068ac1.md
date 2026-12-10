@@ -5,49 +5,52 @@ industry: Media & Entertainment
 year: 2026
 source: zenml
 url: https://netflixtechblog.medium.com/how-netflix-sees-inside-genai-requests-09a835d6335a
-archetype: other
+archetype: extraction & structuring
+architecture: other
+ai_tooling: true
 modalities:
 - text
 - images
 - video
 - web/app interactions
 deployment: production at scale
-sme_score: 2
-buyer: ML platform engineering lead
+sme_score: 1
+buyer: AI platform / ML infrastructure engineering lead
 techniques:
 - Envoy external processing filter (gRPC)
-- fail-open capture
-- dedicated off-host logging cluster
-- SSE stream reassembly
-- object storage offload for large payloads
-- DataMesh to Iceberg event pipeline
+- fail-open out-of-band capture
+- dedicated data logging cluster
+- SSE stream reassembly into single interactions
+- object storage offload for oversized payloads
+- streaming ingestion to Iceberg
 transfer_targets:
-- Fintech compliance and audit teams logging LLM interactions
-- Healthcare IT teams auditing AI assistants
-- SaaS companies running multi-provider LLM gateways
+- Financial services AI platform teams needing audit logging of LLM traffic
+- Healthcare IT teams governing LLM usage
+- Large SaaS companies running centralized LLM gateways
 tags:
 - case
-- case/other
+- case/extraction-and-structuring
 ---
 # Out-of-Band Capture for Production GenAI Requests
 
-**Problem shape:** Turn live request and response traffic passing through a shared proxy layer into complete, analyzable interaction records under the constraint that capture must never block or slow the serving path and payloads vary from kilobytes to hundreds of megabytes.
+**Problem shape:** Turn the raw content of live AI model traffic passing through a shared proxy into assembled, queryable interaction records for offline analysis, under a rule that capture must never block or slow serving.
 
 | | |
 |---|---|
-| Output / decision | Normalized, assembled interaction records (prompt, history, tool calls, completion, metadata) stored in Iceberg tables, with oversized payloads in object storage, for offline analysis. |
-| Buyer | ML platform engineering lead |
-| Binding constraint | Fail-open requirement to protect serving availability, combined with huge payload size variance (up to 200+ MB vs a 10 MB streaming limit), SSE streaming reassembly, and resource and durability limits on gateway hosts. |
+| Output / decision | Normalized, assembled GenAI interaction records (prompts, responses, tool calls, multimodal payload references) stored in Iceberg tables and object storage for downstream analysis. |
+| Built as | other |
+| Buyer | AI platform / ML infrastructure engineering lead |
+| Binding constraint | Payload sizes range from a few KB to over 200 MB, against a 10 MB limit in the data movement platform, while capture must be fail-open, avoid proxy buffering costs, handle streaming (SSE) responses, and add no serving latency. |
 | Deployment | production at scale |
 | Value metric | not stated |
-| SME transferability | 2/5: The pattern of out-of-band capture of LLM traffic is useful, but it depends on a large service mesh, a centralized gateway and a data platform that most small or mid businesses lack, although they could get a lighter version from off-the-shelf LLM observability tools. |
+| SME transferability | 1/5: This is service-mesh-level LLM traffic capture infrastructure that only makes sense for a large organization with centralized GenAI gateways, Envoy proxies and a data platform; it is not an SME product shape. |
 
 **Could transfer to**
-- Fintech compliance and audit teams logging LLM interactions
-- Healthcare IT teams auditing AI assistants
-- SaaS companies running multi-provider LLM gateways
+- Financial services AI platform teams needing audit logging of LLM traffic
+- Healthcare IT teams governing LLM usage
+- Large SaaS companies running centralized LLM gateways
 
-**Techniques:** Envoy external processing filter (gRPC), fail-open capture, dedicated off-host logging cluster, SSE stream reassembly, object storage offload for large payloads, DataMesh to Iceberg event pipeline
+**Techniques:** Envoy external processing filter (gRPC), fail-open out-of-band capture, dedicated data logging cluster, SSE stream reassembly into single interactions, object storage offload for oversized payloads, streaming ingestion to Iceberg
 
 Source: [netflix](https://netflixtechblog.medium.com/how-netflix-sees-inside-genai-requests-09a835d6335a) · back to [[case-matrix]]
 

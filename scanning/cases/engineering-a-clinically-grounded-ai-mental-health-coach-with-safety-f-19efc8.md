@@ -6,46 +6,49 @@ year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=O72p-rBb2bA
 archetype: conversation & support
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
 - audio
-deployment: production at scale
-sme_score: 3
-buyer: chief clinical officer / head of digital care
+deployment: production limited
+sme_score: 2
+buyer: clinical director / head of digital mental health
 techniques:
-- input and output guardrails as separate LLM-as-a-judge calls
+- input and output guardrails
+- LLM-as-a-judge
 - modular agent harness
-- clinician-annotated edge-case evaluation sets
+- clinician-annotated edge cases
 - typed evals in CI/CD
-- real-time monitoring and alerting
-- open-sourced guardrail scenario benchmark
+- open-sourced guardrail test scenarios
 transfer_targets:
-- Employee assistance and HR support lines
-- Financial advisory and debt counselling chatbots
-- Legal intake and tenant-rights assistants
+- Financial advisory chatbots needing compliance guardrails
+- HR and employee-assistance support lines
+- Legal intake and triage assistants
 tags:
 - case
 - case/conversation-and-support
 ---
 # Engineering a Clinically-Grounded AI Mental Health Coach with Safety-First Guardrails
 
-**Problem shape:** Turn open-ended, emotionally sensitive user messages into safe conversational replies or escalation actions under strict safety requirements where both missed crises and false alarms cause harm.
+**Problem shape:** Turn open-ended user messages into safe conversational replies or escalation to a human under strict safety requirements, without over-triggering refusals on ordinary distress.
 
 | | |
 |---|---|
-| Output / decision | A supportive coaching reply, or a guardrail intervention that escalates to crisis resources or human providers, for each conversation turn. |
-| Buyer | chief clinical officer / head of digital care |
-| Binding constraint | Clinical safety and calibration: detecting true active-crisis situations without over-triggering on vulnerable users, while resisting jailbreaks and keeping latency and cost acceptable. |
-| Deployment | production at scale |
+| Output / decision | Supportive coaching responses, with crisis detection and escalation to human providers or crisis resources when the situation requires it. |
+| Built as | agent / multi-agent |
+| Buyer | clinical director / head of digital mental health |
+| Binding constraint | Safety in a high-stakes domain: crises must be caught reliably without false positives that alienate vulnerable users, and guardrails must resist jailbreaking, at the cost of added latency and expense. |
+| Deployment | production limited |
 | Value metric | not stated |
-| SME transferability | 3/5: The guardrail-sandwich pattern and expert-annotated eval loop transfer to any sensitive customer-facing chatbot, but a mental health product needs clinical expertise and carries liability that most SMEs cannot absorb. |
+| SME transferability | 2/5: The guardrail-sandwich and clinician-calibrated eval pattern generalises, but the clinical liability, expert annotation needs and regulatory risk make it hard for an SME to buy or build as a product. |
 
 **Could transfer to**
-- Employee assistance and HR support lines
-- Financial advisory and debt counselling chatbots
-- Legal intake and tenant-rights assistants
+- Financial advisory chatbots needing compliance guardrails
+- HR and employee-assistance support lines
+- Legal intake and triage assistants
 
-**Techniques:** input and output guardrails as separate LLM-as-a-judge calls, modular agent harness, clinician-annotated edge-case evaluation sets, typed evals in CI/CD, real-time monitoring and alerting, open-sourced guardrail scenario benchmark
+**Techniques:** input and output guardrails, LLM-as-a-judge, modular agent harness, clinician-annotated edge cases, typed evals in CI/CD, open-sourced guardrail test scenarios
 
 Source: [sondermind](https://www.youtube.com/watch?v=O72p-rBb2bA) · back to [[case-matrix]]
 

@@ -6,13 +6,15 @@ year: 2026
 source: zenml
 url: https://blog.langchain.com/customers-kensho/
 archetype: search, retrieval & QA
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
 - tabular
 - documents/PDF
-deployment: unclear
-sme_score: 3
-buyer: head of data products / financial analytics platform lead
+deployment: production limited
+sme_score: 2
+buyer: Head of data products / financial analyst platform owner
 techniques:
 - LangGraph multi-agent router
 - query decomposition
@@ -22,30 +24,31 @@ techniques:
 - multi-stage evals of routing and retrieval
 - end-to-end tracing
 transfer_targets:
-- Insurance brokers or carriers querying policy, claims and market data silos
-- Healthcare or life-sciences research teams retrieving across internal and licensed databases
-- Mid-sized manufacturers or distributors querying ERP, CRM and supplier data through one natural-language layer
+- 'Healthcare: querying across clinical, billing and claims systems'
+- 'Insurance: unified access to policy, claims and underwriting data'
+- 'Manufacturing: asking questions across ERP, quality and maintenance systems'
 tags:
 - case
 - case/search-retrieval-and-qa
 ---
 # Multi-Agent Retrieval for Trusted Financial Data
 
-**Problem shape:** Turn plain-language questions that span many separately owned, structured and unstructured data sources into combined, citation-backed answers under a requirement that every figure be traceable to a verified source.
+**Problem shape:** Turn plain-language questions about many separately owned, structured and unstructured datasets into cited, aggregated answers under a requirement that every figure is traceable to a verified source.
 
 | | |
 |---|---|
-| Output / decision | Citation-backed natural-language answers and structured data responses aggregated from multiple domain-specific retrieval agents, served to AI applications and agentic workflows. |
-| Buyer | head of data products / financial analytics platform lead |
-| Binding constraint | Fragmented, highly structured datasets owned by different teams, combined with the need for trusted, verifiable, citation-backed answers; coordinating routing and aggregation across independently owned agents. |
-| Deployment | unclear |
+| Output / decision | Citation-backed natural-language answers and structured data responses assembled from several specialized data retrieval agents, with a router that decomposes the query and aggregates the results. |
+| Built as | agent / multi-agent |
+| Buyer | Head of data products / financial analyst platform owner |
+| Binding constraint | Fragmented, highly structured proprietary datasets owned by different teams, with a high-trust requirement for verified sources and traceability, which makes routing and aggregation errors costly. |
+| Deployment | production limited |
 | Value metric | not stated |
-| SME transferability | 3/5: The pattern of a router plus per-source retrieval agents with a shared protocol and staged evals fits any firm with several siloed data systems, but the federated, multi-team setup and the curated proprietary datasets assume a larger organization, and the write-up gives no performance or scale results. |
+| SME transferability | 2/5: The pattern of a router plus per-dataset agents is reusable, but it needs several proprietary datasets, in-house engineering teams and custom protocol work, so an SME could not buy it off the shelf; the source also reports no quantitative results or scale. |
 
 **Could transfer to**
-- Insurance brokers or carriers querying policy, claims and market data silos
-- Healthcare or life-sciences research teams retrieving across internal and licensed databases
-- Mid-sized manufacturers or distributors querying ERP, CRM and supplier data through one natural-language layer
+- Healthcare: querying across clinical, billing and claims systems
+- Insurance: unified access to policy, claims and underwriting data
+- Manufacturing: asking questions across ERP, quality and maintenance systems
 
 **Techniques:** LangGraph multi-agent router, query decomposition, domain-specific data retrieval agents, custom agent communication protocol, map-reduce style aggregation, multi-stage evals of routing and retrieval, end-to-end tracing
 

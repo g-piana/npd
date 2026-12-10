@@ -5,47 +5,49 @@ industry: Legal
 year: 2026
 source: zenml
 url: https://www.harvey.ai/blog/post-training-rlm-agents-for-m-and-a-diligence
-archetype: agentic workflow automation
+archetype: multi-step back-office automation
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - documents/PDF
 - text
-- code
 deployment: pilot
 sme_score: 2
-buyer: M&A partner / transactional law firm deal team lead
+buyer: M&A partner / deal team lawyer
 techniques:
-- recursive language model harness with Python REPL
-- root/sub-agent parallel delegation
-- reinforcement-learning post-training of root model (Qwen3.5-122B-A10B)
-- rubric-based LLM-judge evaluation
-- synthetic benchmark (LAB Diligence)
+- recursive language model harness
+- Python REPL orchestration
+- parallel sub-agent delegation
+- reinforcement-learning post-training of root model
+- rubric-based LLM-judge evals
 transfer_targets:
-- Financial auditors reviewing large evidence sets
-- Procurement or contract compliance teams reviewing supplier contract portfolios
-- Real estate or commercial lease due diligence teams
+- Commercial real estate due diligence over lease and title files
+- Compliance audits and regulatory evidence review
+- Insurance underwriting or claims file review
 tags:
 - case
-- case/agentic-workflow-automation
+- case/multi-step-back-office-automation
 ---
 # Recursive Agent Orchestration for Large-Scale M&A Diligence
 
-**Problem shape:** Turn a corpus far too large for one model context (thousands of documents) into a complete, cited review memo under requirements for exhaustive coverage and expert-level accuracy.
+**Problem shape:** Turn a corpus of thousands of documents too large for one model context into a complete, cited review memo under coverage, accuracy, cost and latency limits.
 
 | | |
 |---|---|
-| Output / decision | A cited M&A diligence memo with findings, missing-evidence flags, quantified exposure and recommended next steps, assembled from parallel sub-agent reviews of a data room. |
-| Buyer | M&A partner / transactional law firm deal team lead |
-| Binding constraint | Corpus (up to 5,000 documents, 80M tokens) far exceeds any context window, and standard tool-loop agents read only 0.1-1% of it, so coverage and coordination (not raw model capability) limit accuracy; generation cost and latency are also substantial. |
+| Output / decision | A cited M&A diligence memo with findings, quantified exposure, missing-evidence flags and recommended next steps. |
+| Built as | agent / multi-agent |
+| Buyer | M&A partner / deal team lawyer |
+| Binding constraint | Corpus (up to 80M tokens) far exceeds context windows, so the system needs near-complete coverage with accurate citations while keeping generation cost and latency acceptable; evaluation relies on synthetic data and an LLM judge. |
 | Deployment | pilot |
-| Value metric | Mean rubric-criteria pass rate across seven models rose from 23.3% to 62.4% with the RLM harness; RL post-trained Qwen3.5-122B-A10B root improved held-out performance from 29.9% to 63.0%. |
-| SME transferability | 2/5: The pattern of delegating bounded review slices to sub-agents is reusable, but it relies on expensive large-scale orchestration, RL post-training and expert rubrics, and the results are research-stage on synthetic data, so SMEs would need a packaged, narrower product. |
+| Value metric | Mean rubric-criteria pass rate rose from 23.3% to 62.4% across seven models; RL post-trained Qwen3.5-122B-A10B root rose from 29.9% to 63.0% on held-out tasks (synthetic benchmark). |
+| SME transferability | 2/5: The shape (exhaustive review of a large document set into a cited report) is widely needed, but this build is research-stage and costly, and it needs a technical team, custom harness and expert rubrics, so it does not fit a self-serve SME product. |
 
 **Could transfer to**
-- Financial auditors reviewing large evidence sets
-- Procurement or contract compliance teams reviewing supplier contract portfolios
-- Real estate or commercial lease due diligence teams
+- Commercial real estate due diligence over lease and title files
+- Compliance audits and regulatory evidence review
+- Insurance underwriting or claims file review
 
-**Techniques:** recursive language model harness with Python REPL, root/sub-agent parallel delegation, reinforcement-learning post-training of root model (Qwen3.5-122B-A10B), rubric-based LLM-judge evaluation, synthetic benchmark (LAB Diligence)
+**Techniques:** recursive language model harness, Python REPL orchestration, parallel sub-agent delegation, reinforcement-learning post-training of root model, rubric-based LLM-judge evals
 
 Source: [harvey](https://www.harvey.ai/blog/post-training-rlm-agents-for-m-and-a-diligence) · back to [[case-matrix]]
 

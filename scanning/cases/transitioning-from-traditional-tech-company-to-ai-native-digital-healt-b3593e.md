@@ -5,47 +5,50 @@ industry: Healthcare
 year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=WJRdLNhrsLQ
-archetype: other
+archetype: conversation & support
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
 - code
 deployment: production at scale
-sme_score: 3
-buyer: CTO / VP Engineering
+sme_score: 2
+buyer: CTO / VP of engineering and operations at a digital health company
 techniques:
-- LLM orchestration layer
-- AI coding assistants (Cursor, Claude Code)
+- AI orchestration layer
 - LLM chatbot
+- AI coding assistants (Cursor, Claude Code)
 - integration test suites
-- human conversation review
-- prompt engineering
+- conversation review for hallucinations
+- human-in-the-loop
 transfer_targets:
-- Software companies and agencies
-- Customer support teams in e-commerce or SaaS
-- Clinic and telehealth operators
+- Telehealth and clinic networks
+- Insurance customer support
+- Mid-size software companies adopting coding assistants
 tags:
 - case
-- case/other
+- case/conversation-and-support
 ---
 # Transitioning from Traditional Tech Company to AI-Native Digital Health Platform
 
-**Problem shape:** Turn a conventional software organisation's daily work and customer support queue into AI-assisted workflows under reliability and hallucination-risk constraints.
+**Problem shape:** Turn a mix of employee work tasks and customer support requests into AI-completed output and instant answers under reliability, hallucination and organizational-adoption constraints.
 
 | | |
 |---|---|
-| Output / decision | An internal orchestration layer (Maven Intelligence) powering AI-assisted engineering and operations, plus a 24/7 customer-facing AI chatbot, with human review of conversations to catch hallucinations. |
-| Buyer | CTO / VP Engineering |
-| Binding constraint | Keeping LLM output reliable (hallucinations) in a health-adjacent setting while changing organisational culture, hiring and workflows, and supporting tool preferences that shift quickly. |
+| Output / decision | 24/7 AI chatbot answers to member issues, plus AI-assisted code, summaries and Jira tasks for internal staff, all delivered through an orchestration layer called Maven Intelligence. |
+| Built as | agent / multi-agent |
+| Buyer | CTO / VP of engineering and operations at a digital health company |
+| Binding constraint | Controlling LLM hallucinations and keeping reliability high in a healthcare setting, while changing organizational culture, processes and hiring to adopt AI. |
 | Deployment | production at scale |
-| Value metric | Engineers produce thousands of lines of code per day instead of hundreds; integration test suites run at about 90% pass rate. |
-| SME transferability | 3/5: The practices (AI coding tools, support chatbot, conversation review, evals) are transferable to smaller firms, but the source is mostly a culture and change-management story rather than a packageable product, and the text is truncated. |
+| Value metric | Engineers produce thousands of lines of code daily instead of hundreds; integration test suites have 90% pass rates. |
+| SME transferability | 2/5: The write-up is mostly an organizational transformation story with thin technical detail, and the sellable chatbot piece depends on a large company's in-house platform and culture change, not a ready-to-buy product for small businesses. |
 
 **Could transfer to**
-- Software companies and agencies
-- Customer support teams in e-commerce or SaaS
-- Clinic and telehealth operators
+- Telehealth and clinic networks
+- Insurance customer support
+- Mid-size software companies adopting coding assistants
 
-**Techniques:** LLM orchestration layer, AI coding assistants (Cursor, Claude Code), LLM chatbot, integration test suites, human conversation review, prompt engineering
+**Techniques:** AI orchestration layer, LLM chatbot, AI coding assistants (Cursor, Claude Code), integration test suites, conversation review for hallucinations, human-in-the-loop
 
 Source: [maven_clinic](https://www.youtube.com/watch?v=WJRdLNhrsLQ) · back to [[case-matrix]]
 

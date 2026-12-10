@@ -5,47 +5,49 @@ industry: Media & Entertainment
 year: 2026
 source: zenml
 url: https://aaif.io/blog/prime-videos-approach-to-progressive-tool-discovery/
-archetype: agentic workflow automation
+archetype: other
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - text
 - web/app interactions
 deployment: production limited
-sme_score: 3
-buyer: engineering manager / platform engineering lead
+sme_score: 1
+buyer: engineering manager / AI platform lead
 techniques:
-- MCP server
-- progressive tool discovery
+- MCP progressive tool discovery
 - find_tools meta-tool
 - tools/list_changed notifications
-- session-state tracking
 - category-based tool scoping
+- session state tracking
 transfer_targets:
-- SaaS platform engineering teams
-- IT operations / internal tooling teams
-- Customer support automation teams
+- Enterprise AI platform teams with shared agent tool registries
+- SaaS vendors exposing large APIs to customer agents
+- IT automation teams managing many internal integrations
 tags:
 - case
-- case/agentic-workflow-automation
+- case/other
 ---
 # Progressive MCP Tool Discovery for Agents
 
-**Problem shape:** Turn a large, growing catalog of callable tool definitions into a small, task-relevant set loaded on demand for each agent session, under limited context space and the need for reliable tool selection.
+**Problem shape:** Turn a large shared catalog of callable tools into a small, task-relevant subset loaded on demand, under limited model context and the need for reliable tool selection.
 
 | | |
 |---|---|
-| Output / decision | A session-scoped set of tools exposed to the agent, swapped as the task's problem category changes, via a find_tools entry point and MCP tools/list_changed notifications. |
-| Buyer | engineering manager / platform engineering lead |
-| Binding constraint | Context-window overhead and degraded tool-selection reliability as a shared tool catalog grew to hundreds of tools, plus the added latency of discovery round trips and the need to govern categories. |
+| Output / decision | A session-scoped list of tools exposed to the agent, chosen by problem category and swapped when the task changes via MCP list_changed notifications. |
+| Built as | agent / multi-agent |
+| Buyer | engineering manager / AI platform lead |
+| Binding constraint | Context-window overhead and degraded tool-selection reliability as the shared MCP tool catalog grew to hundreds of tools, balanced against added discovery latency and category governance. |
 | Deployment | production limited |
 | Value metric | not stated |
-| SME transferability | 3/5: Any team running a shared MCP server with many tools can adopt the pattern, but it mainly benefits organizations whose tool catalogs are large enough to cause context bloat, and the source offers no quantitative validation. |
+| SME transferability | 1/5: It solves a problem that only appears for engineering teams running agents against hundreds of shared tools, so the buyer is a technical AI platform team and there is no SME business use. |
 
 **Could transfer to**
-- SaaS platform engineering teams
-- IT operations / internal tooling teams
-- Customer support automation teams
+- Enterprise AI platform teams with shared agent tool registries
+- SaaS vendors exposing large APIs to customer agents
+- IT automation teams managing many internal integrations
 
-**Techniques:** MCP server, progressive tool discovery, find_tools meta-tool, tools/list_changed notifications, session-state tracking, category-based tool scoping
+**Techniques:** MCP progressive tool discovery, find_tools meta-tool, tools/list_changed notifications, category-based tool scoping, session state tracking
 
 Source: [amazon_prime_video](https://aaif.io/blog/prime-videos-approach-to-progressive-tool-discovery/) · back to [[case-matrix]]
 

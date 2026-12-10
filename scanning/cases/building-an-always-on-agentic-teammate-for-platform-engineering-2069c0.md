@@ -5,48 +5,51 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=N2TNOpWaImY
-archetype: agentic workflow automation
+archetype: multi-step back-office automation
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - text
 - code
 - web/app interactions
-deployment: production at scale
-sme_score: 3
+deployment: production limited
+sme_score: 2
 buyer: head of platform engineering
 techniques:
-- agentic loop with LLM coding
-- multi-agent deployment per team/channel
-- MCP tool integrations
-- Slack-based agent interface
+- agentic loop
+- MCP tools
+- Slack-integrated agents
 - sandboxed execution
-- scheduled (cron) agent tasks
+- multi-agent deployment per team
+- prompt/harness engineering
 transfer_targets:
-- SaaS company DevOps/SRE teams
-- IT operations at mid-size businesses
-- Marketing/data operations teams automating recurring reporting
+- Software companies with multiple dev teams
+- IT operations teams at mid-size enterprises
+- Managed service providers handling client DevOps
 tags:
 - case
-- case/agentic-workflow-automation
+- case/multi-step-back-office-automation
 ---
 # Building an Always-On Agentic Teammate for Platform Engineering
 
-**Problem shape:** Turn team chat requests and recurring engineering chores into reviewed code changes and automated routine actions under strict security and access controls.
+**Problem shape:** Turn team chat requests and engineering signals into pull requests and automated workflow actions under strict security controls and customization needs.
 
 | | |
 |---|---|
-| Output / decision | Pull requests, workflow automations (e.g. triaging overnight non-critical alerts into PRs and tagging owners) and answers delivered by always-on agents in Slack channels. |
+| Output / decision | Pull requests, automated workflow actions and replies from always-on agents embedded in Slack channels for engineering teams |
+| Built as | agent / multi-agent |
 | Buyer | head of platform engineering |
-| Binding constraint | Security and compliance controls in a regulated payments setting, plus latency, UX and customization limits of the commercial agent product that was piloted. |
-| Deployment | production at scale |
+| Binding constraint | Security and access controls in a regulated payments setting, plus latency, UX and customization gaps in commercial agent products |
+| Deployment | production limited |
 | Value metric | 40 agents across 30+ teams and 80+ Slack channels, built in about two weeks |
-| SME transferability | 3/5: Chat-native agents that open PRs and automate chores are broadly useful to any company with an engineering team, but safe access control, sandboxing and integration work still need platform engineering skills, and the source text is truncated before results on adoption patterns. |
+| SME transferability | 2/5: It is an internal engineering-productivity agent platform that needs an engineering team to build, secure and run it, and it is aimed at orgs with many dev teams rather than small businesses. |
 
 **Could transfer to**
-- SaaS company DevOps/SRE teams
-- IT operations at mid-size businesses
-- Marketing/data operations teams automating recurring reporting
+- Software companies with multiple dev teams
+- IT operations teams at mid-size enterprises
+- Managed service providers handling client DevOps
 
-**Techniques:** agentic loop with LLM coding, multi-agent deployment per team/channel, MCP tool integrations, Slack-based agent interface, sandboxed execution, scheduled (cron) agent tasks
+**Techniques:** agentic loop, MCP tools, Slack-integrated agents, sandboxed execution, multi-agent deployment per team, prompt/harness engineering
 
 Source: [melio](https://www.youtube.com/watch?v=N2TNOpWaImY) · back to [[case-matrix]]
 

@@ -6,45 +6,48 @@ year: 2026
 source: zenml
 url: https://medium.com/doctolib/building-reliable-ai-chat-on-mobile-01015d74422e
 archetype: conversation & support
+architecture: other
+ai_tooling: false
 modalities:
 - text
 - web/app interactions
-deployment: production at scale
-sme_score: 3
-buyer: mobile engineering lead / product manager of a consumer health app
+deployment: production limited
+sme_score: 2
+buyer: mobile/product engineering lead for a consumer health app
 techniques:
-- event-driven incremental feed
+- incremental event feed with since/cursor polling
 - explicit client state machine
 - adaptive polling
-- cursor-based pagination
-- custom React Native list component with anchor and growing-item primitives
+- anchor-based list rendering
+- open-source React Native component
 transfer_targets:
-- fintech or banking apps with AI assistants
-- customer support apps for e-commerce
-- legal or HR advice chat apps
+- Banking and insurance mobile apps with AI assistants
+- Customer support chat widgets in e-commerce
+- Telehealth and wellness apps
 tags:
 - case
 - case/conversation-and-support
 ---
 # Reliable Mobile AI Chat Through Event-Driven State and Stable Rendering
 
-**Problem shape:** Turn a slow, variable-latency, growing backend reply stream into a stable, trustworthy chat screen on a phone under unreliable waiting times, backgrounding and layout reflow.
+**Problem shape:** Turn a slow, variable-latency stream of backend updates into a stable, trustworthy chat screen on a phone under long response times and changing content height.
 
 | | |
 |---|---|
-| Output / decision | A reliable mobile chat experience: an incremental event feed with explicit client states (waiting, rendering, backgrounded, error), adaptive polling, and an open-source list component that keeps the reader's scroll position steady while AI answers grow. |
-| Buyer | mobile engineering lead / product manager of a consumer health app |
-| Binding constraint | Unpredictable AI response times and growing rich-text messages made it hard to tell slow from failed requests, caused wasted polling (about 80% of polls returned unchanged data), and broke scroll behavior in standard list components. |
-| Deployment | production at scale |
-| Value metric | About 80% of polls in the earlier snapshot-based design returned unchanged data; no post-migration performance figures are given. |
-| SME transferability | 3/5: The event-feed and stable-scroll patterns are reusable by any small team shipping an AI chat in a mobile app, and the open-source component lowers the barrier, but it is engineering infrastructure rather than a standalone product, and the write-up gives no model or quality details. |
+| Output / decision | A reliable mobile chat experience: ordered incremental conversation events applied to client state, explicit waiting/error states, and a scroll-stable message list for the AI health assistant. |
+| Built as | other |
+| Buyer | mobile/product engineering lead for a consumer health app |
+| Binding constraint | Unpredictable AI response latency and growing rich-text messages made it hard to tell slow from failed requests and to preserve scroll position, while snapshot polling wasted requests and database reads. |
+| Deployment | production limited |
+| Value metric | not stated |
+| SME transferability | 2/5: The pattern is a useful engineering practice for anyone embedding an AI chat in a mobile app, but it is a developer-facing technique rather than a product an SME owner would buy, and the source gives no post-migration results or model details. |
 
 **Could transfer to**
-- fintech or banking apps with AI assistants
-- customer support apps for e-commerce
-- legal or HR advice chat apps
+- Banking and insurance mobile apps with AI assistants
+- Customer support chat widgets in e-commerce
+- Telehealth and wellness apps
 
-**Techniques:** event-driven incremental feed, explicit client state machine, adaptive polling, cursor-based pagination, custom React Native list component with anchor and growing-item primitives
+**Techniques:** incremental event feed with since/cursor polling, explicit client state machine, adaptive polling, anchor-based list rendering, open-source React Native component
 
 Source: [doctolib](https://medium.com/doctolib/building-reliable-ai-chat-on-mobile-01015d74422e) · back to [[case-matrix]]
 

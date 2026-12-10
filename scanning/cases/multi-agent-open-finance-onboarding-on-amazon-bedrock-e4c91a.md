@@ -5,49 +5,52 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/how-ninth-wave-built-ai-powered-open-finance-onboarding-on-amazon-bedrock/
-archetype: agentic workflow automation
+archetype: extraction & structuring
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - documents/PDF
 - text
-- web/app interactions
 - tabular
+- web/app interactions
 deployment: production limited
-sme_score: 3
-buyer: Head of integration / partner onboarding manager
+sme_score: 2
+buyer: Head of bank integrations / onboarding operations manager at an open finance connectivity provider
 techniques:
-- multi-agent orchestration with intent router
-- tenant-scoped RAG (OpenSearch/S3)
+- orchestrator with intent routing
+- specialist agents
+- tenant-scoped RAG
 - per-task model selection
-- Bedrock Knowledge Base
 - deterministic readiness scoring
 - application-layer guardrails
 transfer_targets:
-- SaaS/ERP integration and partner onboarding teams
-- Healthcare data exchange (HL7/FHIR mapping) for clinics and vendors
-- Supplier/EDI onboarding in logistics and retail
+- 'Healthcare IT: mapping hospital or EHR interfaces to HL7/FHIR'
+- 'Logistics and e-commerce: onboarding carrier or supplier feeds to a standard schema'
+- 'SaaS integration teams: onboarding customer data exports to a canonical data model'
 tags:
 - case
-- case/agentic-workflow-automation
+- case/extraction-and-structuring
 ---
 # Multi-Agent Open Finance Onboarding on Amazon Bedrock
 
-**Problem shape:** Turn messy, inconsistently named partner interface specs and documents into validated field mappings, answers, and a go/no-go readiness verdict under strict per-customer data isolation and audit requirements.
+**Problem shape:** Turn messy, inconsistently documented third-party interface specs into field-level mappings to a standard schema, answers to integration questions, and a readiness verdict, under strict per-customer data isolation and audit requirements.
 
 | | |
 |---|---|
-| Output / decision | Mappings of bank API fields to the FDX standard, drift and formatting analysis, documentation answers, classified uploads, and a readiness score with narrative for production connectivity. |
-| Buyer | Head of integration / partner onboarding manager |
-| Binding constraint | Tenant-isolated grounding and financial-services security/compliance requirements, together with the accuracy of field mapping across heterogeneous, poorly documented APIs. |
+| Output / decision | Field mappings from bank API fields to the FDX standard, drift and naming-gap analysis, documentation answers, document classifications, and a deterministic readiness score with narrative for production connectivity. |
+| Built as | agent / multi-agent |
+| Buyer | Head of bank integrations / onboarding operations manager at an open finance connectivity provider |
+| Binding constraint | Per-bank tenant data isolation, financial-services security and audit requirements, and accuracy of technical mappings across heterogeneous API documentation, while keeping prompt context focused per task. |
 | Deployment | production limited |
-| Value metric | Reported 95% reduction in API mapping and analysis time (vendor-reported; baseline, methodology and sample size not stated) |
-| SME transferability | 3/5: The pattern of mapping a partner's messy schema to a standard and scoring readiness is reusable for integration-heavy SMEs, but a multi-agent AWS stack with strict tenant isolation takes real engineering effort, and the value depends on having a well-defined target standard. |
+| Value metric | Reported 95% reduction in API mapping and analysis time (vendor-authored; no baseline, methodology or sample size given) |
+| SME transferability | 2/5: The shape of mapping messy partner schemas to a standard and scoring readiness is transferable, but it needs a technical buyer, standards-specific grounding data and multi-tenant security engineering, so it is not an off-the-shelf SME product. |
 
 **Could transfer to**
-- SaaS/ERP integration and partner onboarding teams
-- Healthcare data exchange (HL7/FHIR mapping) for clinics and vendors
-- Supplier/EDI onboarding in logistics and retail
+- Healthcare IT: mapping hospital or EHR interfaces to HL7/FHIR
+- Logistics and e-commerce: onboarding carrier or supplier feeds to a standard schema
+- SaaS integration teams: onboarding customer data exports to a canonical data model
 
-**Techniques:** multi-agent orchestration with intent router, tenant-scoped RAG (OpenSearch/S3), per-task model selection, Bedrock Knowledge Base, deterministic readiness scoring, application-layer guardrails
+**Techniques:** orchestrator with intent routing, specialist agents, tenant-scoped RAG, per-task model selection, deterministic readiness scoring, application-layer guardrails
 
 Source: [ninth_wave](https://aws.amazon.com/blogs/machine-learning/how-ninth-wave-built-ai-powered-open-finance-onboarding-on-amazon-bedrock/) · back to [[case-matrix]]
 

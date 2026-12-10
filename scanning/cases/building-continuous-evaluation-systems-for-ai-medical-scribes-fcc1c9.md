@@ -6,45 +6,49 @@ year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=yqF6XhzbWBk
 archetype: anomaly & inspection
+architecture: RAG pipeline
+ai_tooling: true
 modalities:
 - text
 - audio
 deployment: unclear
-sme_score: 3
-buyer: Chief medical information officer / head of AI quality at an ambient scribe vendor or health system
+sme_score: 2
+buyer: AI product or clinical safety lead at an ambient scribe vendor or health system
 techniques:
-- LLM-as-judge
+- continuous evaluation loop
 - failure-mode discovery from production outputs
-- expert clinician annotation capture
-- case-based retrieval of past judgments and corrections
-- contextual calibration of evaluations
+- expert clinician annotation
+- retrieval of similar past cases and corrections
+- LLM-as-judge
+- few-shot calibration
 transfer_targets:
-- Legal teams reviewing AI-drafted contracts or case summaries
-- Insurance claims adjusters checking AI-generated claim summaries
-- Customer support QA managers auditing AI-written responses
+- legal contract review QA
+- insurance claims note auditing
+- customer support quality assurance
 tags:
 - case
 - case/anomaly-and-inspection
 ---
 # Building Continuous Evaluation Systems for AI Medical Scribes
 
-**Problem shape:** Turn machine-generated summaries of long recorded conversations into a per-output pass/fail verdict on omissions, additions and changes under context-dependent, tacit expert standards that cannot be fixed in a rubric.
+**Problem shape:** Turn machine-written records and their source conversations into case-specific error flags, especially for dropped critical details, when correctness depends on tacit expert judgment that cannot be written as fixed rules.
 
 | | |
 |---|---|
-| Output / decision | Per-note evaluation verdicts flagging serious errors (omissions, hallucinated additions, altered facts) in AI-generated clinical notes, calibrated against similar past cases and expert corrections. |
-| Buyer | Chief medical information officer / head of AI quality at an ambient scribe vendor or health system |
-| Binding constraint | Judging which errors matter requires tacit, contextual, shifting expert judgment that static rubrics and frontier-model judges miss, while gold-standard expert review cannot scale to every production output. |
+| Output / decision | Per-output evaluation verdicts that flag serious errors (omissions, additions, changes) in AI-generated clinical notes, calibrated against similar past expert-judged cases and corrections. |
+| Built as | RAG pipeline |
+| Buyer | AI product or clinical safety lead at an ambient scribe vendor or health system |
+| Binding constraint | Determining which discrepancies matter is tacit, contextual and shifting expert judgment. Static rubrics and frontier-model judges miss about 1 in 5 serious errors, and expert review cannot scale to every production note. |
 | Deployment | unclear |
-| Value metric | Baseline problem figures only: about 1 in 20 AI-generated clinical notes had errors serious enough to cause harm, and about 1 in 5 notes passed by a rubric-based frontier-model judge still contained serious errors. No quantified improvement from Composo's own approach is stated. |
-| SME transferability | 3/5: Retrieval-calibrated evaluation against expert corrections is a reusable pattern for any business shipping LLM-generated documents, but it depends on scarce expert annotators and domain-specific judgment, and the text gives no evidence of deployment or measured gains. |
+| Value metric | not stated |
+| SME transferability | 2/5: The pattern of retrieving expert-corrected past cases to calibrate an LLM judge is reusable, but it needs a technical buyer, a stream of production outputs and scarce domain experts for labeling. The healthcare setting also adds high-stakes requirements, and the text is a talk summary that gives no deployment details for Composo's own system. |
 
 **Could transfer to**
-- Legal teams reviewing AI-drafted contracts or case summaries
-- Insurance claims adjusters checking AI-generated claim summaries
-- Customer support QA managers auditing AI-written responses
+- legal contract review QA
+- insurance claims note auditing
+- customer support quality assurance
 
-**Techniques:** LLM-as-judge, failure-mode discovery from production outputs, expert clinician annotation capture, case-based retrieval of past judgments and corrections, contextual calibration of evaluations
+**Techniques:** continuous evaluation loop, failure-mode discovery from production outputs, expert clinician annotation, retrieval of similar past cases and corrections, LLM-as-judge, few-shot calibration
 
 Source: [composo](https://www.youtube.com/watch?v=yqF6XhzbWBk) · back to [[case-matrix]]
 

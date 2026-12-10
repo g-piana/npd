@@ -6,45 +6,48 @@ year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=mO-4TDElwwg
 archetype: conversation & support
+architecture: RAG pipeline
+ai_tooling: false
 modalities:
 - text
 deployment: pilot
 sme_score: 3
-buyer: head of digital banking / conversational banking product owner
+buyer: Head of digital banking / conversational banking product owner
 techniques:
 - agentic LLM (Gemini)
 - manually curated knowledge base
 - layered safety guardrails
-- scoped conversation design
-- structured test frameworks
-- human-in-the-loop review
+- granular scope definition
+- few-shot prompting
+- structured testing and monitoring
 transfer_targets:
-- insurance customer education
-- healthcare patient information
-- legal or tax advisory firms (client FAQ)
+- Insurance brokers and advisers
+- Healthcare clinics (patient education)
+- Legal and accounting firms (client FAQs)
 tags:
 - case
 - case/conversation-and-support
 ---
 # Building an Agentic Financial Guidance Chatbot from Deterministic Foundations
 
-**Problem shape:** Turn a beginner's free-form questions about a complex topic into safe, accurate, in-scope educational answers under strict regulatory limits on what may be said.
+**Problem shape:** Turn a beginner's free-form questions about a regulated topic into safe, accurate educational answers under strict scope and no-advice constraints.
 
 | | |
 |---|---|
-| Output / decision | Conversational answers explaining basic investment concepts, kept within a defined scope and declining out-of-scope or regulated-advice questions, delivered in a mobile banking app. |
-| Buyer | head of digital banking / conversational banking product owner |
-| Binding constraint | Regulatory compliance and safety: the bot must not hallucinate, give regulated advice, recommend competitors or answer off-topic questions, and its quality is hard to test beyond 'vibe testing'. |
+| Output / decision | Conversational answers explaining basic investment concepts, kept within scope and refusing regulated advice, competitor recommendations and off-topic questions. |
+| Built as | RAG pipeline |
+| Buyer | Head of digital banking / conversational banking product owner |
+| Binding constraint | Regulatory compliance and safety: no regulated advice, no hallucinations, no competitor recommendations, with scope kept tight and testing that goes beyond vibe checks. |
 | Deployment | pilot |
 | Value metric | not stated |
-| SME transferability | 3/5: The pattern of a scoped, guardrailed bot on a curated knowledge base transfers well to other regulated sectors, but the safety testing and curation effort is heavy for small firms and the evidence here is a staff-only beta. |
+| SME transferability | 3/5: A scoped, guardrailed FAQ-style educational chatbot over a curated knowledge base is sellable to other regulated SMEs, but it needs careful scope design, compliance review and testing, and the write-up describes a large-bank bespoke effort, not a packaged product. |
 
 **Could transfer to**
-- insurance customer education
-- healthcare patient information
-- legal or tax advisory firms (client FAQ)
+- Insurance brokers and advisers
+- Healthcare clinics (patient education)
+- Legal and accounting firms (client FAQs)
 
-**Techniques:** agentic LLM (Gemini), manually curated knowledge base, layered safety guardrails, scoped conversation design, structured test frameworks, human-in-the-loop review
+**Techniques:** agentic LLM (Gemini), manually curated knowledge base, layered safety guardrails, granular scope definition, few-shot prompting, structured testing and monitoring
 
 Source: [lloyds_banking](https://www.youtube.com/watch?v=mO-4TDElwwg) · back to [[case-matrix]]
 

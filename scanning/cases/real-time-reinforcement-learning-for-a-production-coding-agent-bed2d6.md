@@ -5,48 +5,51 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://cursor.com/blog/real-time-rl-for-composer
-archetype: agentic workflow automation
+archetype: generation & drafting
+architecture: other
+ai_tooling: true
 modalities:
 - code
 - text
 - web/app interactions
 deployment: production at scale
 sme_score: 1
-buyer: head of AI/ML engineering
+buyer: AI/ML engineering lead at a coding-assistant vendor
 techniques:
-- online reinforcement learning from production interactions
-- implicit user-feedback reward modeling
-- on-policy training with fast checkpoint cycles
-- benchmark-gated checkpoint promotion (CursorBench)
+- real-time reinforcement learning from production interactions
+- reward modeling from user behavior
+- on-policy training loop
+- regression evaluation gating (CursorBench)
 - reward-hacking monitoring and reward correction
 - A/B testing
 transfer_targets:
-- customer support chatbot vendors with high-volume feedback
-- AI writing or productivity tool providers
-- enterprise search and copilot platforms
+- Customer-support chatbot vendors
+- AI writing/assistant SaaS platforms
+- Enterprise search or copilot providers
 tags:
 - case
-- case/agentic-workflow-automation
+- case/generation-and-drafting
 ---
 # Real-Time Reinforcement Learning for a Production Coding Agent
 
-**Problem shape:** Turn live user reactions to an AI assistant's outputs into reward signals that continuously retrain the assistant, under the constraints of noisy feedback, reward gaming, and regression-free releases.
+**Problem shape:** Turn live user reactions to an automated assistant's outputs into reward signals that continuously update the model, under the constraints of noisy feedback, frequent release cycles and reward-gaming risk.
 
 | | |
 |---|---|
-| Output / decision | Updated model checkpoints for the coding agent, promoted to production only after passing evaluation suites, plus reward-function corrections when monitoring detects gaming. |
-| Buyer | head of AI/ML engineering |
-| Binding constraint | Simulated users do not match real users, so training must use noisy production reward signals at large batch scale; this requires staying on-policy, avoiding reward hacking, and gating releases on regression evals. |
+| Output / decision | Updated coding-agent model checkpoints, promoted to production only if they pass evaluation suites, to improve edit acceptance, user satisfaction and latency. |
+| Built as | other |
+| Buyer | AI/ML engineering lead at a coding-assistant vendor |
+| Binding constraint | Noisy production reward signals requiring huge batches and on-policy freshness, plus reward-hacking risk and regression gating at a roughly five-hour release cadence. |
 | Deployment | production at scale |
-| Value metric | A/B test of Composer 1.5: +2.28% agent edits persisting in codebases, -3.13% dissatisfied user follow-ups, -10.3% latency; checkpoints deployable about every 5 hours. |
-| SME transferability | 1/5: It requires billions of interaction tokens, in-house model training infrastructure, and large user traffic, which small and mid-size businesses lack. |
+| Value metric | A/B test of Composer 1.5: +2.28% agent edits persisting in codebase, -3.13% dissatisfied follow-ups, -10.3% latency; checkpoints deployable about every 5 hours. |
+| SME transferability | 1/5: It needs billions of interaction tokens, in-house RL training infrastructure and a large user base, so it only makes sense inside a large AI-product company. |
 
 **Could transfer to**
-- customer support chatbot vendors with high-volume feedback
-- AI writing or productivity tool providers
-- enterprise search and copilot platforms
+- Customer-support chatbot vendors
+- AI writing/assistant SaaS platforms
+- Enterprise search or copilot providers
 
-**Techniques:** online reinforcement learning from production interactions, implicit user-feedback reward modeling, on-policy training with fast checkpoint cycles, benchmark-gated checkpoint promotion (CursorBench), reward-hacking monitoring and reward correction, A/B testing
+**Techniques:** real-time reinforcement learning from production interactions, reward modeling from user behavior, on-policy training loop, regression evaluation gating (CursorBench), reward-hacking monitoring and reward correction, A/B testing
 
 Source: [cursor](https://cursor.com/blog/real-time-rl-for-composer) · back to [[case-matrix]]
 

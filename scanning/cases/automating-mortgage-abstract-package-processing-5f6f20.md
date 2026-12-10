@@ -6,6 +6,8 @@ year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/rocket-close-transforms-mortgage-document-processing-with-amazon-bedrock-and-amazon-textract/
 archetype: extraction & structuring
+architecture: RAG pipeline
+ai_tooling: false
 modalities:
 - documents/PDF
 - images
@@ -14,39 +16,40 @@ deployment: pilot
 sme_score: 4
 buyer: title operations manager
 techniques:
-- OCR with layout preservation (Textract)
-- Markdown conversion of OCR output
-- LLM segmentation and classification
-- Domain-specific prompts with few-shot examples
-- Reference material injection (data dictionaries, glossaries, field-to-class mapping)
-- Field-aware fuzzy and tolerance-based evaluation
+- OCR with layout preservation
+- LLM document segmentation and classification
+- domain-specific prompting with data dictionaries and glossaries
+- few-shot examples
+- structured JSON output
+- field-aware evaluation with fuzzy and tolerance matching
 transfer_targets:
-- Insurance claims intake (claim file bundles)
-- Law firms and legal ops (discovery and contract bundles)
-- Freight and customs brokerage (shipping document packets)
+- law firms handling due diligence or discovery bundles
+- insurance claims and underwriting file intake
+- freight forwarders and customs brokers processing shipment document packs
 tags:
 - case
 - case/extraction-and-structuring
 ---
 # Automating Mortgage Abstract Package Processing
 
-**Problem shape:** Turn long, messy scanned multi-document bundles into labeled document segments and standardized field records under a requirement for high field-level accuracy and consistent structured output.
+**Problem shape:** Turn long, messy scanned multi-document bundles into labeled document boundaries and standardized field records under a requirement of high field-level accuracy across 60+ document types.
 
 | | |
 |---|---|
-| Output / decision | A table of contents with segmented and classified documents (60+ classes) plus extracted fields per document in standardized JSON for downstream title and lending systems. |
+| Output / decision | Table of contents with segmented, classified documents and per-document extracted fields as standardized JSON for downstream title and lending systems. |
+| Built as | RAG pipeline |
 | Buyer | title operations manager |
-| Binding constraint | Heterogeneous layouts, scan quality, handwriting and variable document ordering across ~75-page packages, combined with the need for field-level accuracy and a domain-aware evaluation instead of generic LLM scoring. |
+| Binding constraint | Accuracy on heterogeneous scans (handwriting, stamps, tables, variable layouts) across 60+ document classes, with errors that flow into downstream title and lending workflows. |
 | Deployment | pilot |
-| Value metric | Overall accuracy of 89.71% to 91.28% across evaluation rounds; processing time reduced from about 30 minutes of manual effort per package to under 2 minutes (proof of concept results; ~2,000 packages/day, ~75 pages each). |
-| SME transferability | 4/5: The OCR-then-LLM pipeline for splitting, classifying and extracting from document bundles is a common need that can be packaged with per-customer schemas, though the 60+ class taxonomy and domain reference material require setup work and accuracy of ~90% still needs human review. |
+| Value metric | Overall accuracy of 89.71% to 91.28% across evaluation rounds; processing time cut from about 30 minutes of manual effort per package to under 2 minutes (proof of concept). |
+| SME transferability | 4/5: Splitting, classifying and extracting fields from scanned document bundles is a common pain for small firms, using PDFs they already have, though it needs a per-domain schema, reference material and an integration with downstream systems. |
 
 **Could transfer to**
-- Insurance claims intake (claim file bundles)
-- Law firms and legal ops (discovery and contract bundles)
-- Freight and customs brokerage (shipping document packets)
+- law firms handling due diligence or discovery bundles
+- insurance claims and underwriting file intake
+- freight forwarders and customs brokers processing shipment document packs
 
-**Techniques:** OCR with layout preservation (Textract), Markdown conversion of OCR output, LLM segmentation and classification, Domain-specific prompts with few-shot examples, Reference material injection (data dictionaries, glossaries, field-to-class mapping), Field-aware fuzzy and tolerance-based evaluation
+**Techniques:** OCR with layout preservation, LLM document segmentation and classification, domain-specific prompting with data dictionaries and glossaries, few-shot examples, structured JSON output, field-aware evaluation with fuzzy and tolerance matching
 
 Source: [rocket_close](https://aws.amazon.com/blogs/machine-learning/rocket-close-transforms-mortgage-document-processing-with-amazon-bedrock-and-amazon-textract/) · back to [[case-matrix]]
 

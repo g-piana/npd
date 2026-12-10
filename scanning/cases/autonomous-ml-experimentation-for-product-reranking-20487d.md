@@ -5,49 +5,52 @@ industry: E-commerce
 year: 2026
 source: zenml
 url: https://www.linux.com/news/shopifys-tangle-and-tangent
-archetype: agentic workflow automation
+archetype: multi-step back-office automation
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - tabular
 - code
 - text
-- web/app interactions
-deployment: pilot
-sme_score: 2
-buyer: ML engineering lead / head of machine learning platform
+deployment: production limited
+sme_score: 1
+buyer: ML engineering lead / ML platform team
 techniques:
-- LLM agent with specialized subagents
+- multi-agent subagents (researcher, builder, debugger, reviewer, reporter)
 - Markdown skill files
 - checklist gates between stages
 - plain-text persistent memory
 - credential-injecting proxy
-- Kubernetes StatefulSet agent hosting
+- Kubernetes StatefulSets
+- pipeline caching
 transfer_targets:
-- Marketing analytics teams running A/B tests and campaign experiments
-- Quantitative finance research teams iterating on strategy backtests
-- Data science teams in logistics or manufacturing tuning forecasting models
+- Quantitative trading research teams
+- Drug discovery computational biology groups
+- Ad-tech and recommendation ML teams
 tags:
 - case
-- case/agentic-workflow-automation
+- case/multi-step-back-office-automation
 ---
 # Autonomous ML Experimentation for Product Reranking
 
-**Problem shape:** Turn a stream of experiment results and pipeline definitions into a sequence of proposed, launched, monitored and summarized follow-up experiments under the constraint that a human sets direction and credentials stay out of the agent's reach.
+**Problem shape:** Turn a stream of experiment results and a human-set direction into proposed, launched and summarised follow-up experiments under the constraint that credentials stay hidden from the autonomous agent.
 
 | | |
 |---|---|
-| Output / decision | Modified pipeline runs and written experiment reports with findings and next-step recommendations, which an engineer reviews to decide which model configuration to pursue. |
-| Buyer | ML engineering lead / head of machine learning platform |
-| Binding constraint | Keeping long-running autonomous agents on-task and safe (drift control, persistent state, credential isolation) while they operate on shared experimentation infrastructure. |
-| Deployment | pilot |
+| Output / decision | Modified ML pipelines, launched and monitored experiment runs, and written summaries with next-step recommendations for a product-reranking model |
+| Built as | agent / multi-agent |
+| Buyer | ML engineering lead / ML platform team |
+| Binding constraint | Keeping long-running autonomous agents reliable and safe: preventing drift across stages, persisting memory across restarts, and keeping credentials out of agent containers. |
+| Deployment | production limited |
 | Value metric | not stated |
-| SME transferability | 2/5: It presupposes a mature pipeline platform (Tangle), Kubernetes hosting and a team running many experiments, which most small and mid businesses lack, though the pattern of gated agent loops with credential isolation is reusable. |
+| SME transferability | 1/5: It automates ML experimentation on a bespoke internal pipeline platform with Kubernetes-based agent hosting, so it only makes sense for large engineering organisations running many experiments. |
 
 **Could transfer to**
-- Marketing analytics teams running A/B tests and campaign experiments
-- Quantitative finance research teams iterating on strategy backtests
-- Data science teams in logistics or manufacturing tuning forecasting models
+- Quantitative trading research teams
+- Drug discovery computational biology groups
+- Ad-tech and recommendation ML teams
 
-**Techniques:** LLM agent with specialized subagents, Markdown skill files, checklist gates between stages, plain-text persistent memory, credential-injecting proxy, Kubernetes StatefulSet agent hosting
+**Techniques:** multi-agent subagents (researcher, builder, debugger, reviewer, reporter), Markdown skill files, checklist gates between stages, plain-text persistent memory, credential-injecting proxy, Kubernetes StatefulSets, pipeline caching
 
 Source: [shopify](https://www.linux.com/news/shopifys-tangle-and-tangent) · back to [[case-matrix]]
 

@@ -5,48 +5,51 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=TyPpSRXGhbc
-archetype: agentic workflow automation
+archetype: search, retrieval & QA
+architecture: fine-tuned or small model
+ai_tooling: false
 modalities:
 - text
 - tabular
 - documents/PDF
 deployment: pilot
-sme_score: 3
-buyer: head of financial data or analytics engineering at a financial institution
+sme_score: 2
+buyer: head of financial analytics / quantitative research at a financial institution
 techniques:
-- GRPO reinforcement learning with binary correctness reward
-- synthetic QA generation with LLM-extracted tables
-- three-layer data verification (programmatic, LLM review, expert review)
+- GRPO reinforcement learning
+- binary correctness reward
 - ReAct tool-use agent
+- synthetic QA generation with expert validation
 - simulated tool environment
-- small-model specialization (Qwen 3 4B)
+- held-out company-level splits
 transfer_targets:
-- insurance claims and policy data querying
-- logistics and supply-chain analytics over ERP tables
-- healthcare billing and revenue-cycle data lookup
+- Insurance claims analysts querying policy and claims tables
+- Healthcare operations teams answering questions over structured billing data
+- Accounting firms reconciling and querying client ledgers
 tags:
 - case
-- case/agentic-workflow-automation
+- case/search-retrieval-and-qa
 ---
 # Specialized Reinforcement Learning for Financial Table-Reasoning Agents
 
-**Problem shape:** Turn natural-language questions about a collection of structured tables into a single verifiable answer by planning and calling query tools, under tight accuracy needs and a small-model cost budget.
+**Problem shape:** Turn a natural-language question and a set of extracted tables into a single verifiable numeric or text answer by querying the tables with tools under a small-model cost budget.
 
 | | |
 |---|---|
-| Output / decision | A single checkable final answer to a financial question, produced by an agent that queries extracted 10-K tables via tool calls in a ReAct-style loop. |
-| Buyer | head of financial data or analytics engineering at a financial institution |
-| Binding constraint | Reliable tool use against domain schemas and the need for expert-validated training data. Large general models are costly and unreliable on narrow workflows, and ground-truth labels for financial reasoning are scarce. |
+| Output / decision | A single final answer to a financial question over 10-K-derived tables, checked against a reference answer, produced through a ReAct-style tool-calling trajectory. |
+| Built as | fine-tuned or small model |
+| Buyer | head of financial analytics / quantitative research at a financial institution |
+| Binding constraint | Large general models are unreliable at schema-aware tool use on domain data. Expert-validated training data is scarce, and the work needs to run cheaply on a small model. |
 | Deployment | pilot |
-| Value metric | Qwen 3 4B reached nearly 60% pass@1 on a 290-example held-out benchmark, more than double the base model and above the reported 51% of a 235B variant. Training cost was under $500. |
-| SME transferability | 3/5: The recipe of curated domain data, a simulated tool environment, and RL on a small model is reusable for narrow workflows, but it needs RL infrastructure, expert-validated data, and ML skills that most SMEs lack, and the results are benchmark-only. |
+| Value metric | Nearly 60% pass@1 on a 290-example held-out benchmark, more than double the base 4B model and above the reported 51% of a 235B variant. Training cost was under $500. |
+| SME transferability | 2/5: The approach is a good fit for narrow table-QA tasks, but it needs an RL training pipeline, curated expert-validated data and a simulated environment, so an SME can't buy it off the shelf and the evidence is benchmark-only. |
 
 **Could transfer to**
-- insurance claims and policy data querying
-- logistics and supply-chain analytics over ERP tables
-- healthcare billing and revenue-cycle data lookup
+- Insurance claims analysts querying policy and claims tables
+- Healthcare operations teams answering questions over structured billing data
+- Accounting firms reconciling and querying client ledgers
 
-**Techniques:** GRPO reinforcement learning with binary correctness reward, synthetic QA generation with LLM-extracted tables, three-layer data verification (programmatic, LLM review, expert review), ReAct tool-use agent, simulated tool environment, small-model specialization (Qwen 3 4B)
+**Techniques:** GRPO reinforcement learning, binary correctness reward, ReAct tool-use agent, synthetic QA generation with expert validation, simulated tool environment, held-out company-level splits
 
 Source: [snorkel](https://www.youtube.com/watch?v=TyPpSRXGhbc) · back to [[case-matrix]]
 

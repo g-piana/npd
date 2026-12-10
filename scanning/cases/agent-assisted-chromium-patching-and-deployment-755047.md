@@ -5,47 +5,50 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://www.browserbase.com/blog/how-we-deploy-custom-chromium
-archetype: agentic workflow automation
+archetype: other
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - code
 - text
 deployment: production limited
-sme_score: 3
-buyer: engineering manager / head of infrastructure
+sme_score: 2
+buyer: VP of Engineering / infrastructure lead
 techniques:
-- coding agents (Claude)
+- coding agents
 - patch intent documentation
 - regression and application tests
-- upstream tag/diff monitoring
+- upstream release monitoring
 - reproducible builds
 - canary deployment with runtime verification
 transfer_targets:
-- Open-source-based SaaS vendors maintaining forks of Linux, Postgres or Android
-- Embedded/IoT firmware teams carrying vendor kernel patches
-- Agencies maintaining customized WordPress/Magento plugins or themes across upstream releases
+- Companies maintaining forks of open-source software (e.g. Linux kernel or database vendors)
+- Embedded or firmware teams porting custom patches across SDK versions
+- Agencies maintaining customized WordPress/Magento plugins across core upgrades
 tags:
 - case
-- case/agentic-workflow-automation
+- case/other
 ---
 # Agent-assisted Chromium patching and deployment
 
-**Problem shape:** Turn a large set of custom modifications and a stream of upstream source changes into re-applied, tested, deployable modified builds under tight release cadence and security-fix urgency.
+**Problem shape:** Turn a large set of custom modifications to a fast-moving upstream codebase into re-applied, tested patches ready to ship before each upstream release, under a need for security and correctness verification.
 
 | | |
 |---|---|
-| Output / decision | Regenerated and verified patch series for each new upstream Chromium version, plus built binaries released through canary rollout with runtime verification. |
-| Buyer | engineering manager / head of infrastructure |
-| Binding constraint | Keeping a large forked codebase in sync with a fast upstream release cadence and security fixes, while patch application alone does not prove behavior is correct, so verification needs patch-, binary-, and application-level tests. |
+| Output / decision | Regenerated and adapted patch series for each new Chromium version, with test results and canary release candidates for engineers to approve. |
+| Built as | agent / multi-agent |
+| Buyer | VP of Engineering / infrastructure lead |
+| Binding constraint | Large, complex upstream codebase with frequent releases and security fixes; patch application alone does not prove behavior is correct, so verification tests and release controls are required. |
 | Deployment | production limited |
-| Value metric | Upgrades that previously took about a week can now be built and tested ahead of upstream releases (not attributed quantitatively to agents versus build/process improvements). |
-| SME transferability | 3/5: Any team maintaining a patched fork of an open-source dependency has this pain, but the approach depends on well-documented patches and strong test suites, and the source gives no agent architecture to package. |
+| Value metric | Upgrades that previously took about a week can now be built and tested ahead of upstream releases (no quantified attribution to agents versus build improvements). |
+| SME transferability | 2/5: It needs an in-house engineering team maintaining a large forked codebase with strong test infrastructure, and the post gives no agent details, so it is far from a product an SME owner could buy from an ad. |
 
 **Could transfer to**
-- Open-source-based SaaS vendors maintaining forks of Linux, Postgres or Android
-- Embedded/IoT firmware teams carrying vendor kernel patches
-- Agencies maintaining customized WordPress/Magento plugins or themes across upstream releases
+- Companies maintaining forks of open-source software (e.g. Linux kernel or database vendors)
+- Embedded or firmware teams porting custom patches across SDK versions
+- Agencies maintaining customized WordPress/Magento plugins across core upgrades
 
-**Techniques:** coding agents (Claude), patch intent documentation, regression and application tests, upstream tag/diff monitoring, reproducible builds, canary deployment with runtime verification
+**Techniques:** coding agents, patch intent documentation, regression and application tests, upstream release monitoring, reproducible builds, canary deployment with runtime verification
 
 Source: [browserbase](https://www.browserbase.com/blog/how-we-deploy-custom-chromium) · back to [[case-matrix]]
 

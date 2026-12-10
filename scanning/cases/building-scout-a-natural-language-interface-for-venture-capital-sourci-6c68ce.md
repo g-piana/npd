@@ -5,49 +5,53 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=pGdZBK___jM
-archetype: agentic workflow automation
+archetype: search, retrieval & QA
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
 - tabular
-- web/app interactions
 - graph
+- web/app interactions
 deployment: production at scale
-sme_score: 4
-buyer: venture capital investor or sourcing analyst
+sme_score: 3
+buyer: venture capital investor / sourcing associate
 techniques:
-- deep agent with tool-calling loop
-- frontier LLM with ~50 tools
-- context compaction and tool-output eviction to file system
-- runtime middleware and skills prompt injection
-- embeddings-based semantic search
-- per-component evals
+- Deep Agents harness
+- tool calling (~50 tools)
+- context compaction
+- tool-call eviction to file system
+- runtime middleware and skills
+- web search integration (Tavily)
+- evals
 transfer_targets:
+- real estate brokerage deal sourcing
+- B2B sales prospecting and CRM research
 - recruiting and talent sourcing
-- B2B sales prospecting and lead research
-- real estate or procurement supplier discovery
 tags:
 - case
-- case/agentic-workflow-automation
+- case/search-retrieval-and-qa
 ---
 # Building Scout: A Natural Language Interface for Venture Capital Sourcing Using Deep Agents
 
-**Problem shape:** Turn a plain-language research request over a huge entity database and a user's saved lists into ranked entity results and list updates under limits on context size and a need for low maintenance.
+**Problem shape:** Turn plain-language research questions about a large entity database into search results, enrichments and list updates under the limits of a finite model context window and the need for multi-step tool use.
 
 | | |
 |---|---|
-| Output / decision | Conversational answers, filtered and enriched lists of companies or people, and CRM list updates, produced by an agent that calls about 50 tools over a startup database and the web. |
-| Buyer | venture capital investor or sourcing analyst |
-| Binding constraint | The first graph-based query parser needed heavy per-node tuning and maintenance. The newer agent has to handle very large tool outputs within the context window and stay aware of application state. |
+| Output / decision | Conversational answers, filtered company/people lists, enriched entity records and CRM list updates for sourcing and research. |
+| Built as | agent / multi-agent |
+| Buyer | venture capital investor / sourcing associate |
+| Binding constraint | Maintaining a brittle query-parsing graph, and managing context when tool calls return huge result sets, while keeping the model aware of application and UI state. |
 | Deployment | production at scale |
-| Value metric | 4x improvement in retention from week one to week four after moving from Scout 1.0 to the deep agent version |
-| SME transferability | 4/5: A natural-language agent over a company's own database and CRM using off-the-shelf frontier models and an agent harness is easy to package, though the value rests on having a rich proprietary dataset to query. |
+| Value metric | 4x improvement in week-one to week-four retention after moving from Scout 1.0 to the deep agent architecture |
+| SME transferability | 3/5: A chat-with-your-data agent that calls tools is a pattern an SME could buy, but it relies on a large proprietary database and tool integrations, and needs technical setup. |
 
 **Could transfer to**
+- real estate brokerage deal sourcing
+- B2B sales prospecting and CRM research
 - recruiting and talent sourcing
-- B2B sales prospecting and lead research
-- real estate or procurement supplier discovery
 
-**Techniques:** deep agent with tool-calling loop, frontier LLM with ~50 tools, context compaction and tool-output eviction to file system, runtime middleware and skills prompt injection, embeddings-based semantic search, per-component evals
+**Techniques:** Deep Agents harness, tool calling (~50 tools), context compaction, tool-call eviction to file system, runtime middleware and skills, web search integration (Tavily), evals
 
 Source: [harmonic](https://www.youtube.com/watch?v=pGdZBK___jM) · back to [[case-matrix]]
 

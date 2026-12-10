@@ -6,47 +6,50 @@ year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/how-guardoc-transforms-medical-document-processing-with-amazon-nova-models/
 archetype: extraction & structuring
+architecture: RAG pipeline
+ai_tooling: false
 modalities:
 - documents/PDF
 - images
 - text
 deployment: production at scale
 sme_score: 4
-buyer: director of nursing / clinical documentation compliance manager at a skilled nursing or assisted living facility
+buyer: director of nursing / clinical documentation manager at a skilled nursing or assisted living facility
 techniques:
-- OCR with layout extraction
+- Textract OCR and layout extraction
 - document-type-aware chunking
-- text embeddings with per-patient kNN retrieval
-- metadata pre-filtering
+- embeddings with per-patient kNN retrieval
 - cost-tiered multimodal LLM cascade
+- metadata pre-filtering
 - source-page traceability
 transfer_targets:
-- insurance claims and underwriting intake
-- legal / law firm case file review
-- mortgage and loan document processing
+- Insurance claims and underwriting intake
+- Law firms and legal ops reviewing case files
+- Property management and mortgage brokers processing application forms
 tags:
 - case
 - case/extraction-and-structuring
 ---
 # AI-Powered Medical Document Processing in Long-Term Care
 
-**Problem shape:** Turn large piles of mixed-format scanned and handwritten documents into verified condition labels and extracted fields, each traceable to a source page, under strict per-subject data isolation and per-page cost limits.
+**Problem shape:** Turn large piles of mixed-format, scanned and handwritten records into verified condition flags and extracted fields, each traceable to a source page, under high-recall and per-page cost limits.
 
 | | |
 |---|---|
-| Output / decision | Per-patient classification of special medical conditions, interpreted checkbox states, and structured fields extracted from clinical documents, each linked to its source page for staff verification. |
-| Buyer | director of nursing / clinical documentation compliance manager at a skilled nursing or assisted living facility |
-| Binding constraint | High recall on safety-critical findings across handwritten, checkbox and mixed-layout documents at over 1 million documents per peak day, with per-patient data isolation, source-page traceability and low per-page cost. |
+| Output / decision | Per-patient classification of special medical conditions, interpreted checkbox states and extracted structured fields, each linked back to its source page for clinician verification. |
+| Built as | RAG pipeline |
+| Buyer | director of nursing / clinical documentation manager at a skilled nursing or assisted living facility |
+| Binding constraint | High recall and accuracy on messy handwritten, checkbox and mixed-format documents, with strict per-patient data isolation, source-page traceability and cost control at over 1 million documents on peak days. |
 | Deployment | production at scale |
-| Value metric | Reported 46% reduction in documentation errors, 70% fewer audit fines, over $400K annual ROI for a single facility, and 74% fewer hospital transfers per 100 admissions in a quarterly deployment covering 200 patients (vendor-reported, AWS blog). |
-| SME transferability | 4/5: Cascaded OCR, retrieval and multimodal LLM extraction with page-level citations can be packaged for any small business drowning in messy forms, though the healthcare compliance burden and high-recall validation make it harder to ship in regulated settings. |
+| Value metric | 46% fewer documentation errors, 70% fewer audit fines, over $400K annual ROI for a single facility, 74% reduction in hospital transfers per 100 admissions (200-patient quarterly deployment); over 1M documents processed on peak days (vendor-reported). |
+| SME transferability | 4/5: Any small business that drowns in scanned forms, checkboxes and handwritten paperwork could buy this as a document-intake product, though healthcare compliance and integration with existing records systems require onboarding. |
 
 **Could transfer to**
-- insurance claims and underwriting intake
-- legal / law firm case file review
-- mortgage and loan document processing
+- Insurance claims and underwriting intake
+- Law firms and legal ops reviewing case files
+- Property management and mortgage brokers processing application forms
 
-**Techniques:** OCR with layout extraction, document-type-aware chunking, text embeddings with per-patient kNN retrieval, metadata pre-filtering, cost-tiered multimodal LLM cascade, source-page traceability
+**Techniques:** Textract OCR and layout extraction, document-type-aware chunking, embeddings with per-patient kNN retrieval, cost-tiered multimodal LLM cascade, metadata pre-filtering, source-page traceability
 
 Source: [guardoc](https://aws.amazon.com/blogs/machine-learning/how-guardoc-transforms-medical-document-processing-with-amazon-nova-models/) · back to [[case-matrix]]
 

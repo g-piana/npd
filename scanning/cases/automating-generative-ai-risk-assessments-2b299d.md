@@ -5,49 +5,52 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai/
-archetype: classification & triage
+archetype: anomaly & inspection
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
-- text
 - documents/PDF
 - code
+- text
 - web/app interactions
 deployment: production limited
-sme_score: 3
-buyer: head of AI/technology risk and governance
+sme_score: 2
+buyer: Head of AI risk and governance / model risk committee
 techniques:
-- LLM-as-a-judge with narrow yes/no control checks
-- evidence-gathering agent over code repos and docs
-- adversarial and jailbreak test prompts
-- embedding-based semantic consistency checks
+- LLM-as-a-judge with narrow yes/no checks
+- evidence-gathering agent over code and docs
+- embedding-based consistency testing
+- jailbreak and off-topic red-team prompts
 - fixed-formula risk scoring
-- guardrails and human-in-the-loop intake review
+- Step Functions orchestration with guardrails
 transfer_targets:
-- SaaS vendor security questionnaire and due-diligence review
-- healthcare or insurance compliance audit teams
-- ISO 27001 / SOC 2 audit readiness consultancies
+- Insurance compliance teams checking vendor or product documentation against policy
+- Healthcare providers auditing AI vendors for privacy and safety controls
+- Software agencies running pre-launch security and compliance reviews for clients
 tags:
 - case
-- case/classification-and-triage
+- case/anomaly-and-inspection
 ---
 # Automating Generative AI Risk Assessments
 
-**Problem shape:** Turn a project's documents, code, and live-behavior test results into a traceable, scored control-by-control risk report under a requirement that humans keep the final approval decision.
+**Problem shape:** Turn a project's documents, code and live-test responses into a control-by-control risk rating with traceable evidence under a requirement that a human committee keeps the final decision.
 
 | | |
 |---|---|
-| Output / decision | A risk report scoring each control and risk from Very low to Critical, with evidence links, mapped mitigations, and source policy/standard clauses, for a risk committee to review and approve. |
-| Buyer | head of AI/technology risk and governance |
-| Binding constraint | Manual document-by-document review is slow and inconsistent (about two weeks per assessment), while the output must be traceable, auditable, and keep final decisions with humans; the LLM judge's accuracy is not validated against expert labels. |
+| Output / decision | Risk report rating each risk from Very low to Critical across 300+ controls, with mitigations and source-clause links, to support a risk committee approval decision. |
+| Built as | agent / multi-agent |
+| Buyer | Head of AI risk and governance / model risk committee |
+| Binding constraint | Compliance and trust: the LLM judge must be consistent and traceable, and its accuracy is not validated against experts. Data must stay in the bank's own account and a human must keep the final decision. |
 | Deployment | production limited |
-| Value metric | Across six assessments, risk report generation took about 2 hours versus a traditional 2-week review; risk scores improved 14% after remediation (self-reported, no baseline or judge accuracy evaluation). |
-| SME transferability | 3/5: Checking evidence against a controls checklist is broadly useful for vendor, security, and compliance reviews, but the 300+ bank-specific controls, AWS-heavy setup, and need for accountable human sign-off make packaging for small businesses harder. |
+| Value metric | Risk report in about 2 hours versus a traditional 2-week review across six assessments; risk scores improved 14% after remediation (self-reported, no baseline or judge accuracy given). |
+| SME transferability | 2/5: It is built for governing AI systems inside a regulated bank with 300+ controls, internal policies and an AWS enterprise stack, so it needs a technical buyer and an in-house governance function; a lighter checklist-vs-evidence variant could suit smaller firms. |
 
 **Could transfer to**
-- SaaS vendor security questionnaire and due-diligence review
-- healthcare or insurance compliance audit teams
-- ISO 27001 / SOC 2 audit readiness consultancies
+- Insurance compliance teams checking vendor or product documentation against policy
+- Healthcare providers auditing AI vendors for privacy and safety controls
+- Software agencies running pre-launch security and compliance reviews for clients
 
-**Techniques:** LLM-as-a-judge with narrow yes/no control checks, evidence-gathering agent over code repos and docs, adversarial and jailbreak test prompts, embedding-based semantic consistency checks, fixed-formula risk scoring, guardrails and human-in-the-loop intake review
+**Techniques:** LLM-as-a-judge with narrow yes/no checks, evidence-gathering agent over code and docs, embedding-based consistency testing, jailbreak and off-topic red-team prompts, fixed-formula risk scoring, Step Functions orchestration with guardrails
 
 Source: [standard_bank_group](https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai/) · back to [[case-matrix]]
 

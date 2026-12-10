@@ -6,46 +6,50 @@ year: 2026
 source: zenml
 url: https://careersatdoordash.com/blog/voice-agent-benchmark-smart-clip-router/
 archetype: other
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - audio
 - text
+- tabular
 deployment: pilot
-sme_score: 3
-buyer: head of conversational AI / voice product engineering lead
+sme_score: 2
+buyer: AI/ML engineering lead responsible for voice agent quality and release readiness
 techniques:
-- smart clip router (LLM-driven evaluator selecting human audio clips)
-- decision tree and goal-state guided simulation
-- real human speech corpus with accents and noise
-- TTS fallback clips for common replies
+- smart clip router
+- real human audio clip pools
+- decision tree with goal state
+- TTS fallback clips
 - trajectory classification (correct/recovered/recoverable/unrecoverable)
-- structured tool-call intent comparison
+- tool-call intent comparison
 transfer_targets:
-- restaurants and hospitality reservation/phone booking agents
-- healthcare clinic appointment scheduling voice bots
-- call-center and customer support QA teams
+- Call-center voice bots for restaurants and retail
+- Healthcare appointment scheduling voice agents
+- Banking and insurance phone-support automation
 tags:
 - case
 - case/other
 ---
 # Benchmarking Conversational Speech-to-Speech Ordering Agents
 
-**Problem shape:** Turn recorded human audio clips and a reactive simulated caller into a trustworthy pass/fail and quality score for a spoken order-taking agent under multi-turn, varied-speech conditions.
+**Problem shape:** Turn a pool of recorded human audio clips and a scripted goal state into a reliable score of how well a spoken ordering agent completes multi-turn tasks under variable, divergent conversations.
 
 | | |
 |---|---|
-| Output / decision | Benchmark scores per scenario (correct, recovered, recoverable, unrecoverable trajectories; order accuracy, policy compliance, duration) used to decide whether a voice agent model is ready for release or promotion. |
-| Buyer | head of conversational AI / voice product engineering lead |
-| Binding constraint | Fixed audio playback and turn-level metrics miss multi-turn divergence, while agent-to-agent simulated speech lacks real human variability; correction assumptions and run-to-run variability also limit confidence in scores. |
+| Output / decision | Benchmark scores per voice agent (clean-pass, recovered, recoverable, unrecoverable rates, effective success rate, duration) used to judge release readiness and model promotion. |
+| Built as | agent / multi-agent |
+| Buyer | AI/ML engineering lead responsible for voice agent quality and release readiness |
+| Binding constraint | Fixed recordings and turn-level metrics miss multi-turn divergence, while fully synthetic customers lack human speech realism; the correction assumptions and run-to-run variability are not yet calibrated against production outcomes. |
 | Deployment | pilot |
-| Value metric | Estimated effective success rates of 79.6–84.4% across three commercial speech-to-speech models and a cascaded Whisper/GPT-5.5 baseline after accounting for plausible customer corrections; recovered conversations took about 35% longer. |
-| SME transferability | 3/5: Any SME deploying a voice agent (booking, ordering) needs release-readiness testing, but building a human-audio clip pool and router needs recorded data and engineering effort, so it would likely be packaged as a testing service or tool rather than a DIY product. |
+| Value metric | Effective success rates narrowed to 79.6–84.4% across tested models after accounting for plausible customer corrections; recovered conversations took about 35% longer. |
+| SME transferability | 2/5: It is an internal evaluation harness that needs a technical team, collected human audio and scenario design, so it suits an engineering buyer at a company running voice agents rather than a typical SME buying from an ad. |
 
 **Could transfer to**
-- restaurants and hospitality reservation/phone booking agents
-- healthcare clinic appointment scheduling voice bots
-- call-center and customer support QA teams
+- Call-center voice bots for restaurants and retail
+- Healthcare appointment scheduling voice agents
+- Banking and insurance phone-support automation
 
-**Techniques:** smart clip router (LLM-driven evaluator selecting human audio clips), decision tree and goal-state guided simulation, real human speech corpus with accents and noise, TTS fallback clips for common replies, trajectory classification (correct/recovered/recoverable/unrecoverable), structured tool-call intent comparison
+**Techniques:** smart clip router, real human audio clip pools, decision tree with goal state, TTS fallback clips, trajectory classification (correct/recovered/recoverable/unrecoverable), tool-call intent comparison
 
 Source: [doordash](https://careersatdoordash.com/blog/voice-agent-benchmark-smart-clip-router/) · back to [[case-matrix]]
 

@@ -6,46 +6,49 @@ year: 2026
 source: zenml
 url: https://laminar.sh/blog/flow-1
 archetype: anomaly & inspection
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - text
-- code
 - web/app interactions
+- code
 deployment: production limited
-sme_score: 3
+sme_score: 2
 buyer: AI/agent engineering lead
 techniques:
-- reinforcement learning on tool-use investigations
-- agentic tool-using loop (search/read spans)
-- trace-as-repository framing
-- schema-constrained JSON output
-- benchmark evaluation vs frontier models
+- reinforcement learning on tool-using investigations
+- agent with search/read tools over trace spans
+- structured JSON schema output
+- benchmark evaluation against frontier models
+- user-defined signals
 transfer_targets:
-- Customer support teams running chatbots (conversation QA and escalation analysis)
-- Call-center QA managers reviewing transcripts at full coverage
-- Compliance/audit teams reviewing long workflow or process logs
+- Contact-centre QA managers reviewing every call transcript for compliance and frustration
+- Legal or compliance teams auditing long case or email threads for contradictions
+- IT operations teams triaging long incident or system logs
 tags:
 - case
 - case/anomaly-and-inspection
 ---
 # Continuous Agent Trace Analysis with a Reinforcement-Learned Model
 
-**Problem shape:** Turn long, multi-step logs of automated agent runs into evidence-backed, schema-conforming failure findings under a per-record cost low enough to review every record instead of sampling.
+**Problem shape:** Turn long logs of multi-step automated agent runs into evidence-backed findings about failures, in a user-defined structure, under a per-record cost low enough to review every record instead of a sample.
 
 | | |
 |---|---|
-| Output / decision | Structured JSON findings per agent trace (detected failures, descriptions, user-defined extracted fields such as frustration, contradictions or handoff reasons) with supporting span evidence, used to prioritize fixes and build regression tests. |
+| Output / decision | Schema-conforming JSON findings per agent trace: detected failures, errors, contradictions, user frustration or extracted fields, each with a description and supporting evidence from trace spans. |
+| Built as | agent / multi-agent |
 | Buyer | AI/agent engineering lead |
-| Binding constraint | Cost of reviewing every long trace with frontier models, balanced against precision/recall so that subtle failures are caught without flooding reviewers with false positives. |
+| Binding constraint | Reviewing every trace has to be cheap, yet precise enough to avoid false positives, and subtle failures hidden in long traces must still be caught; sampling misses rare failures. |
 | Deployment | production limited |
-| Value metric | Detection F1 0.835 on a 523-trace benchmark (precision 0.817, recall 0.853); 888 traces per dollar, about $0.0011 per trace (vendor-reported). |
-| SME transferability | 3/5: Any small team running LLM agents or chatbots needs affordable trace review and the product is packaged as a user-configurable schema-driven analyzer, but the buyer must already operate instrumented agents and the RL-trained model is costly to build and unvalidated independently. |
+| Value metric | Vendor-reported on a 523-trace benchmark: detection F1 0.835, description F1 0.741, precision 0.817, recall 0.853; about 888 traces per dollar (~$0.0011 per trace). |
+| SME transferability | 2/5: The buyer is an engineering team running production agents with large trace volumes, so it fits tech-savvy teams rather than typical SMEs; the shape of cheap, continuous review of long logs against a custom schema is reusable, but the results are vendor-reported and the training is specialized. |
 
 **Could transfer to**
-- Customer support teams running chatbots (conversation QA and escalation analysis)
-- Call-center QA managers reviewing transcripts at full coverage
-- Compliance/audit teams reviewing long workflow or process logs
+- Contact-centre QA managers reviewing every call transcript for compliance and frustration
+- Legal or compliance teams auditing long case or email threads for contradictions
+- IT operations teams triaging long incident or system logs
 
-**Techniques:** reinforcement learning on tool-use investigations, agentic tool-using loop (search/read spans), trace-as-repository framing, schema-constrained JSON output, benchmark evaluation vs frontier models
+**Techniques:** reinforcement learning on tool-using investigations, agent with search/read tools over trace spans, structured JSON schema output, benchmark evaluation against frontier models, user-defined signals
 
 Source: [laminar](https://laminar.sh/blog/flow-1) · back to [[case-matrix]]
 

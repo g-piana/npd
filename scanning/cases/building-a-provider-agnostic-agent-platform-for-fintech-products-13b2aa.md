@@ -5,7 +5,9 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://builders.ramp.com/post/building-laminar
-archetype: agentic workflow automation
+archetype: other
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - text
 - documents/PDF
@@ -13,44 +15,44 @@ modalities:
 - web/app interactions
 - tabular
 deployment: production at scale
-sme_score: 2
-buyer: VP of Engineering / head of platform engineering
+sme_score: 1
+buyer: Head of engineering / AI platform lead
 techniques:
 - durable workflow execution (Temporal)
-- provider-agnostic LLM abstraction
+- provider-agnostic LLM interface
 - sandbox-as-a-tool
 - subagents
-- MCP connectors
 - session compaction
 - human-in-the-loop approvals
 - agent-first observability
 transfer_targets:
-- Insurance operations teams running claims-processing agents
-- Software companies with multiple embedded AI features needing a shared runtime
-- Healthcare administration (prior-auth and billing document agents)
+- Insurance carriers with multiple claims and underwriting agents
+- Healthcare operations platforms
+- Logistics software companies
 tags:
 - case
-- case/agentic-workflow-automation
+- case/other
 ---
 # Building a Provider-Agnostic Agent Platform for Fintech Products
 
-**Problem shape:** Turn a growing set of one-off LLM agent prototypes into a single durable, observable runtime that can run interactive and long-running tasks, calling tools and sandboxes under human approval, without being locked to one model vendor.
+**Problem shape:** Turn a growing set of differently-behaving LLM agents into one shared, durable runtime that stays reliable, swappable across model vendors, and debuggable under production load.
 
 | | |
 |---|---|
-| Output / decision | A shared managed agent runtime that executes agent loops (tool calls, subagents, sandboxed code, streaming replies, approvals) and produces resolved support answers, extracted and coded invoice line items, code changes, and long-horizon task results. |
-| Buyer | VP of Engineering / head of platform engineering |
-| Binding constraint | Reliability and consistency across heterogeneous agent workloads: agents had to survive deployments and failures, stay provider-agnostic, keep latency low, and remain debuggable, while a fragmented mix of SDKs, vendor APIs, and in-house frameworks gave inconsistent developer and product experience. |
+| Output / decision | A shared managed agent runtime (durable execution, tool and sandbox access, subagents, streaming, approvals, observability) on which product agents run: support answers, invoice line-item coding, code changes, and long-running knowledge-work tasks. |
+| Built as | agent / multi-agent |
+| Buyer | Head of engineering / AI platform lead |
+| Binding constraint | Fragmented agent stacks (vendor SDKs, managed APIs, open-source agents, in-house frameworks) gave inconsistent developer experience and product behavior, while agents needed durable execution, low latency, and safe tool use across interactive and long-running workloads. |
 | Deployment | production at scale |
-| Value metric | First version built in six weeks; five months later all of the company's agentic products ran on the platform (company-reported, no performance, cost or quality metrics). |
-| SME transferability | 2/5: The pattern of durable orchestration, sandboxes and provider abstraction is valuable, but building and owning a custom agent harness with on-call engineering is only practical for larger engineering orgs, and SMBs would rather buy managed agent platforms. |
+| Value metric | not stated |
+| SME transferability | 1/5: This is internal agent infrastructure that needs an in-house engineering team to build and be on call for, so it only makes sense inside a large tech organisation, and the source gives no outcome metrics beyond adoption and a six-week build. |
 
 **Could transfer to**
-- Insurance operations teams running claims-processing agents
-- Software companies with multiple embedded AI features needing a shared runtime
-- Healthcare administration (prior-auth and billing document agents)
+- Insurance carriers with multiple claims and underwriting agents
+- Healthcare operations platforms
+- Logistics software companies
 
-**Techniques:** durable workflow execution (Temporal), provider-agnostic LLM abstraction, sandbox-as-a-tool, subagents, MCP connectors, session compaction, human-in-the-loop approvals, agent-first observability
+**Techniques:** durable workflow execution (Temporal), provider-agnostic LLM interface, sandbox-as-a-tool, subagents, session compaction, human-in-the-loop approvals, agent-first observability
 
 Source: [ramp](https://builders.ramp.com/post/building-laminar) · back to [[case-matrix]]
 

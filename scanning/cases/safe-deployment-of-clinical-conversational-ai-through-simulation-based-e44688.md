@@ -6,46 +6,49 @@ year: 2026
 source: zenml
 url: https://www.youtube.com/watch?v=McknwOzbmyg
 archetype: conversation & support
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - audio
 - text
 deployment: production at scale
-sme_score: 3
-buyer: Clinical safety officer / hospital digital health lead
+sme_score: 2
+buyer: hospital clinical director / NHS trust digital health lead
 techniques:
-- LLM-based patient simulator
-- LLM-as-judge validated against clinician labels
-- scenario-conditioned simulation
-- genetic-algorithm prompt optimisation
-- hazard-driven evaluation design
-- human-in-the-loop clinician review
+- LLM patient simulator (PatBot)
+- LLM-as-judge hazard detection (BevJudge)
+- scenario-based simulation testing
+- genetic-algorithm prompt optimization
+- clinician-labeled validation set
+- few-shot prompting
 transfer_targets:
-- Financial advice and debt-collection call agents (compliance officer)
-- Legal intake and insurance claims chatbots (operations manager)
-- Mental health and wellness coaching apps (clinical lead)
+- Insurance and financial advice call centres needing pre-release compliance testing of voice agents
+- Pharmacy and telehealth providers running patient outreach
+- Legal or HR intake lines where wrong advice carries liability
 tags:
 - case
 - case/conversation-and-support
 ---
 # Safe Deployment of Clinical Conversational AI Through Simulation-Based Testing
 
-**Problem shape:** Turn a conversational agent's behaviour into pass/fail safety verdicts on thousands of simulated scripted interactions, under the constraint that it cannot be trialled on real people or rolled back after the fact.
+**Problem shape:** Turn simulated conversations between a scripted fake user and a deployed voice agent into pass/fail safety verdicts on predefined harms, because live experimentation on real users and rollbacks are not allowed.
 
 | | |
 |---|---|
-| Output / decision | Simulated-patient dialogues with automated hazard pass/fail judgments and structured explanations, used to gate release of a clinical voice agent and optimise its prompts before any real patient call. |
-| Buyer | Clinical safety officer / hospital digital health lead |
-| Binding constraint | Compliance and ethics: A/B testing and rollback on real patients are unethical or illegal, and engineers lack clinical expertise to judge safety, so validation must be done in simulation against clinician-defined hazards. |
+| Output / decision | Automated clinical phone conversations with patients (post-op follow-ups, pre-op checks), released only after simulated-scenario safety validation with hazard pass/fail judgments and structured explanations. |
+| Built as | agent / multi-agent |
+| Buyer | hospital clinical director / NHS trust digital health lead |
+| Binding constraint | Patient safety and medical-device regulation: no A/B testing on patients, no rollback of a call, and engineers lack clinical expertise to judge safety, so safety must be proven before any real interaction. |
 | Deployment | production at scale |
-| Value metric | Judge achieved 0.96 F1 and near-perfect sensitivity against 10 clinicians on 240 labelled examples; over 200,000 clinical calls completed across 20 UK hospitals, with contracts to scale to one million patients. |
-| SME transferability | 3/5: The simulate-then-judge pre-release testing pattern for customer-facing voice or chat agents is reusable by smaller firms in regulated or high-risk domains, but it relies on expert-defined hazard lists and validated ground-truth labels that are costly to build. |
+| Value metric | About 200,000 clinical calls completed across 20 UK hospitals; hazard-detection judge F1 of 0.96 against 10 clinicians on 240 examples; contracted to scale to 1 million patients. |
+| SME transferability | 2/5: The simulation-plus-judge testing pattern is reusable, but the product depends on a regulated medical device, clinician-defined hazard libraries and hospital integration, so it is not something an SME could buy from an ad and trial quickly. |
 
 **Could transfer to**
-- Financial advice and debt-collection call agents (compliance officer)
-- Legal intake and insurance claims chatbots (operations manager)
-- Mental health and wellness coaching apps (clinical lead)
+- Insurance and financial advice call centres needing pre-release compliance testing of voice agents
+- Pharmacy and telehealth providers running patient outreach
+- Legal or HR intake lines where wrong advice carries liability
 
-**Techniques:** LLM-based patient simulator, LLM-as-judge validated against clinician labels, scenario-conditioned simulation, genetic-algorithm prompt optimisation, hazard-driven evaluation design, human-in-the-loop clinician review
+**Techniques:** LLM patient simulator (PatBot), LLM-as-judge hazard detection (BevJudge), scenario-based simulation testing, genetic-algorithm prompt optimization, clinician-labeled validation set, few-shot prompting
 
 Source: [ufonia](https://www.youtube.com/watch?v=McknwOzbmyg) · back to [[case-matrix]]
 

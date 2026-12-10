@@ -5,51 +5,53 @@ industry: Finance
 year: 2026
 source: zenml
 url: https://builders.ramp.com/post/how-we-built-oca-our-ai-on-call-assistant
-archetype: agentic workflow automation
+archetype: multi-step back-office automation
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - text
 - code
-- tabular
 - time-series/sensor
+- tabular
 - web/app interactions
 deployment: production at scale
-sme_score: 3
-buyer: VP of Engineering / head of infrastructure or on-call engineering manager
+sme_score: 2
+buyer: Head of engineering / on-call engineering manager
 techniques:
-- coding-agent harness (Claude Code / Codex) in a repo checkout
+- Coding-agent harness (Claude Code / Codex)
 - Temporal durable workflow orchestration
-- custom investigation tools and CLIs
-- prompt and skill engineering with hooks
-- staged interim and final reporting
-- human-in-the-loop PR review and Slack authorization buttons
-- delegation to a background PR-writing agent
+- Custom investigation tools and skills
+- Staged interim and final reporting
+- Human-in-the-loop PR review and Slack authorization
+- Evidence-grounding prompts
 transfer_targets:
-- IT managed service providers handling helpdesk and outage tickets
-- SaaS support and engineering teams triaging customer escalations
-- e-commerce or logistics operations teams investigating order or fulfilment failures
+- IT support and managed service providers handling outage triage
+- Data/analytics teams investigating pipeline failures
+- Operations teams in logistics or manufacturing diagnosing system alerts
 tags:
 - case
-- case/agentic-workflow-automation
+- case/multi-step-back-office-automation
 ---
 # Production AI Assistant for Incident Investigation and Remediation
 
-**Problem shape:** Turn a live stream of alerts, logs, code and system state into evidence-backed root-cause findings and draft fixes for a group of responders under time pressure and with no unattended write access.
+**Problem shape:** Turn a live alert-triggered team chat and read-only access to logs, code and system state into evidence-backed root-cause findings and reviewable fix proposals under time pressure and with strict write-access limits.
 
 | | |
 |---|---|
-| Output / decision | Staged investigation reports (interim at ~5 minutes, final at ~13 minutes) posted in the incident chat with timeline, evidence and suspected cause, answers to follow-up questions, and requests for human-reviewed draft pull requests. |
-| Buyer | VP of Engineering / head of infrastructure or on-call engineering manager |
-| Binding constraint | Investigations must be fast and well grounded under incident pressure. Models tend to stop at the first plausible explanation, so the agent needs read-only access, narrow write access and human review. |
+| Output / decision | Interim and final incident investigation reports with timeline and evidence, answers to follow-up questions, and requests for human-reviewed fix pull requests. |
+| Built as | agent / multi-agent |
+| Buyer | Head of engineering / on-call engineering manager |
+| Binding constraint | Needs fast, well-grounded findings during high-stakes incidents, avoiding confident but weakly supported explanations, while keeping write access narrowly scoped and under human review. |
 | Deployment | production at scale |
-| Value metric | Assisted 575 of 1,220 incident-related merged PRs over four weeks; OCA-assisted fixes involved 37% fewer engineers and about 50% less estimated engineer time; responders rated it helpful 90% of the time (internal activity estimates, not a controlled comparison). |
-| SME transferability | 3/5: The pattern of an event-triggered chat agent that gathers read-only evidence and drafts fixes for human review is reusable, but it depends on mature observability, a codebase and tooling integrations that many small businesses lack. |
+| Value metric | Assisted 575 of 1,220 incident-related merged PRs over four weeks; OCA-assisted fixes were associated with 37% fewer engineers and about 50% less estimated engineer time; responders rated it helpful 90% of the time (observational, not causal). |
+| SME transferability | 2/5: It only pays off for teams with a real on-call process, a large codebase, and observability tooling, and it needs deep integration and an in-house engineering team to run, so it does not suit typical non-technical SMEs. |
 
 **Could transfer to**
-- IT managed service providers handling helpdesk and outage tickets
-- SaaS support and engineering teams triaging customer escalations
-- e-commerce or logistics operations teams investigating order or fulfilment failures
+- IT support and managed service providers handling outage triage
+- Data/analytics teams investigating pipeline failures
+- Operations teams in logistics or manufacturing diagnosing system alerts
 
-**Techniques:** coding-agent harness (Claude Code / Codex) in a repo checkout, Temporal durable workflow orchestration, custom investigation tools and CLIs, prompt and skill engineering with hooks, staged interim and final reporting, human-in-the-loop PR review and Slack authorization buttons, delegation to a background PR-writing agent
+**Techniques:** Coding-agent harness (Claude Code / Codex), Temporal durable workflow orchestration, Custom investigation tools and skills, Staged interim and final reporting, Human-in-the-loop PR review and Slack authorization, Evidence-grounding prompts
 
 Source: [ramp](https://builders.ramp.com/post/how-we-built-oca-our-ai-on-call-assistant) · back to [[case-matrix]]
 

@@ -5,50 +5,52 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/
-archetype: agentic workflow automation
+archetype: other
+architecture: agent / multi-agent
+ai_tooling: true
 modalities:
 - text
 - code
 - web/app interactions
 deployment: production at scale
-sme_score: 3
-buyer: developer platform / engineering productivity lead
+sme_score: 1
+buyer: Head of developer platform / AI engineering platform lead
 techniques:
-- Markdown skill packaging with staged loading
-- spec-to-skill compilation
-- trajectory-based evals
-- golden test cases with mocked tools
-- sandboxed remote execution
-- ablation tests
+- Markdown agent skills with staged loading
+- Spec-to-skill compilation and linting
+- Trajectory-based evals with golden cases
+- Ablation tests
+- Remote sandbox execution for evals
 - OpenTelemetry usage telemetry
-- tiered governance and linting
+- Tiered governance
 transfer_targets:
-- software agencies managing shared AI coding-agent playbooks
-- customer support operations maintaining LLM runbooks
-- IT/managed service providers standardizing agent workflows across clients
+- Large software or platform engineering organizations
+- Enterprise IT / internal automation teams
+- AI consultancies managing client agent libraries
 tags:
 - case
-- case/agentic-workflow-automation
+- case/other
 ---
 # Evaluating and Operating Agent Skills at Enterprise Scale
 
-**Problem shape:** Turn a fast-growing catalog of reusable written agent instructions into a governed, measured, and regression-tested set of workflows under non-deterministic model behavior and multiple agent runtimes.
+**Problem shape:** Turn thousands of reusable written agent workflows into a governed, measured and continuously tested catalog under non-deterministic model behaviour and many different agent clients.
 
 | | |
 |---|---|
-| Output / decision | Versioned, linted, evaluated agent skills distributed across agent clients, plus usage telemetry and quality signals that decide which skills to promote, revise, or retire. |
-| Buyer | developer platform / engineering productivity lead |
-| Binding constraint | Non-deterministic models and subjective quality judgments make evaluation imperfect; skills must stay reliable and portable across many agents, models, teams and environments, while telemetry avoids capturing prompts or file contents. |
+| Output / decision | Versioned, linted, evaluated agent skills distributed across agent platforms, plus usage telemetry and quality signals that decide whether to release, revise, promote or retire each skill. |
+| Built as | agent / multi-agent |
+| Buyer | Head of developer platform / AI engineering platform lead |
+| Binding constraint | Non-deterministic models and subjective judgments make evaluation imperfect; quality, portability and efficiency must be kept across thousands of skills, models and agent clients without leaking prompts or file contents. |
 | Deployment | production at scale |
-| Value metric | Grew from 1 skill in Oct 2025 to more than 5,000 in about a year, with over 1 million skill invocations in a month; efficiency and quality gains for selected skills are reported without figures in the provided text. |
-| SME transferability | 3/5: The pattern of spec-driven authoring, linting, evals and usage telemetry for reusable agent workflows applies to any team running coding agents, but the full platform assumes many authors, multiple agent clients and sandbox infrastructure that most small businesses lack. |
+| Value metric | Grew from 1 skill to more than 5,000 in about a year, with over 1 million skill invocations in a month |
+| SME transferability | 1/5: It only makes sense for a large engineering organization running thousands of internal agent skills across multiple coding agents and sandbox infrastructure, so SMEs have no comparable need. |
 
 **Could transfer to**
-- software agencies managing shared AI coding-agent playbooks
-- customer support operations maintaining LLM runbooks
-- IT/managed service providers standardizing agent workflows across clients
+- Large software or platform engineering organizations
+- Enterprise IT / internal automation teams
+- AI consultancies managing client agent libraries
 
-**Techniques:** Markdown skill packaging with staged loading, spec-to-skill compilation, trajectory-based evals, golden test cases with mocked tools, sandboxed remote execution, ablation tests, OpenTelemetry usage telemetry, tiered governance and linting
+**Techniques:** Markdown agent skills with staged loading, Spec-to-skill compilation and linting, Trajectory-based evals with golden cases, Ablation tests, Remote sandbox execution for evals, OpenTelemetry usage telemetry, Tiered governance
 
 Source: [uber](https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/) · back to [[case-matrix]]
 

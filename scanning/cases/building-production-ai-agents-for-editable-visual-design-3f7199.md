@@ -5,51 +5,53 @@ industry: Tech
 year: 2026
 source: zenml
 url: https://blog.langchain.com/how-moda-builds-production-grade-ai-design-agents-with-deep-agents/
-archetype: agentic workflow automation
+archetype: generation & drafting
+architecture: agent / multi-agent
+ai_tooling: false
 modalities:
 - text
 - documents/PDF
 - images
 - web/app interactions
-- graph
 deployment: production limited
-sme_score: 3
-buyer: marketing manager / founder / sales lead
+sme_score: 4
+buyer: marketer, founder or salesperson without design skills (small-business owner)
 techniques:
-- multi-agent orchestration (LangGraph / Deep Agents)
-- compact design-specific context representation
-- Haiku-based request triage
-- Markdown skills preloaded and loaded on demand
+- multi-agent orchestration (LangGraph, Deep Agents)
+- custom design-specific context representation
+- Haiku triage with skill preloading
+- Markdown skills loaded on demand
 - dynamic tool loading
 - prompt caching breakpoints
 - LangSmith trace-based debugging
 transfer_targets:
-- real estate marketing collateral and listing sheets
-- e-commerce product catalog and ad creative
-- HR and training teams producing branded onboarding or slide material
+- Real estate agents producing listing brochures
+- Restaurant and retail owners making menus and promotional flyers
+- Training and HR teams building onboarding and policy documents
 tags:
 - case
-- case/agentic-workflow-automation
+- case/generation-and-drafting
 ---
 # Building Production AI Agents for Editable Visual Design
 
-**Problem shape:** Turn a user's plain-language request plus an existing structured spatial layout and brand context into coherent, editable layout changes under token-cost and latency limits.
+**Problem shape:** Turn a plain-language request and an existing editable layout into a revised, on-brand visual layout, within token-cost and latency limits for real-time editing.
 
 | | |
 |---|---|
-| Output / decision | Editable vector canvas designs (slide decks, social posts, brochures, PDFs) created and iteratively revised, plus extracted brand kits and stored research files. |
-| Buyer | marketing manager / founder / sales lead |
-| Binding constraint | Keeping model reasoning over a coordinate-heavy spatial canvas accurate while controlling token cost and latency; no formal evals in place yet. |
+| Output / decision | Editable vector-canvas designs (slide decks, social posts, brochures, PDFs) created and iteratively revised, plus extracted brand kits and company research. |
+| Built as | agent / multi-agent |
+| Buyer | marketer, founder or salesperson without design skills (small-business owner) |
+| Binding constraint | Giving the LLM a compact, spatially meaningful representation of the canvas while controlling token cost and latency; no formal evals yet to measure quality. |
 | Deployment | production limited |
 | Value metric | not stated |
-| SME transferability | 3/5: The pattern of triage, skills, compact context and dynamic tools is reusable for SMB document and design tools built on a model API, but it needs a proprietary canvas representation and the source reports no quantitative results or formal evaluation. |
+| SME transferability | 4/5: Non-designers at small businesses can buy an editable AI design tool straight from an ad and see value in one trial, though the proprietary canvas representation and agent engineering are hard to replicate; the source reports no quantitative results and no formal evals. |
 
 **Could transfer to**
-- real estate marketing collateral and listing sheets
-- e-commerce product catalog and ad creative
-- HR and training teams producing branded onboarding or slide material
+- Real estate agents producing listing brochures
+- Restaurant and retail owners making menus and promotional flyers
+- Training and HR teams building onboarding and policy documents
 
-**Techniques:** multi-agent orchestration (LangGraph / Deep Agents), compact design-specific context representation, Haiku-based request triage, Markdown skills preloaded and loaded on demand, dynamic tool loading, prompt caching breakpoints, LangSmith trace-based debugging
+**Techniques:** multi-agent orchestration (LangGraph, Deep Agents), custom design-specific context representation, Haiku triage with skill preloading, Markdown skills loaded on demand, dynamic tool loading, prompt caching breakpoints, LangSmith trace-based debugging
 
 Source: [moda](https://blog.langchain.com/how-moda-builds-production-grade-ai-design-agents-with-deep-agents/) · back to [[case-matrix]]
 
